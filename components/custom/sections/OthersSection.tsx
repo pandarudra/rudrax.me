@@ -2,8 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { Folder, FolderOpen, Github, ExternalLink, Star, ChevronDown } from "lucide-react";
+import { DrawablyCircle, DrawablyUnderline } from "drawably/react";
 import { FadeIn } from "../ui/FadeIn";
+import { ACCENT, Hand, INK, Mono, SectionHeader, SketchCard } from "../ui/Sketch";
 import { projects } from "@/constants";
+import { sectionCopy } from "@/lib/section-copy";
 import {
   Dialog,
   DialogContent,
@@ -47,31 +50,24 @@ export const OthersSection = () => {
   return (
     <section
       id="others"
-      className="bg-[#e8ebe6] dark:bg-[#0e0f0c] py-12 sm:py-16 px-6 border-t border-[#0e0f0c]/5 dark:border-white/5 transition-colors duration-300"
+      className="py-12 sm:py-24 px-5 sm:px-6 transition-colors duration-300"
     >
-      <div className="max-w-5xl mx-auto">
-        <FadeIn>
-          <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-[#0e0f0c] dark:text-white mb-2">
-            Others
-          </h2>
-          <p className="text-[#454745] dark:text-[#868685] font-medium mb-5 sm:mb-6">
-            Everything else on my GitHub. Open a folder to take a look.
-          </p>
-        </FadeIn>
+      <div className="max-w-6xl mx-auto">
+        <SectionHeader index="07" file="others/" title="Others" note="the rest of the drawer" copy={() => sectionCopy.others(repos ?? [])} />
 
         <FadeIn delay={0.1}>
-          <div className="rounded-3xl bg-white dark:bg-[#121311] border border-[#0e0f0c]/10 dark:border-white/10 p-2 sm:p-3">
+          <SketchCard className="p-3 sm:p-5">
             {repos === null ? (
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-1">
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
                 {Array.from({ length: PREVIEW }).map((_, i) => (
-                  <div key={i} className="h-11 rounded-xl animate-pulse bg-black/5 dark:bg-white/5" />
+                  <div key={i} className="h-11 animate-pulse bg-foreground/5" />
                 ))}
               </div>
             ) : repos.length === 0 ? (
-              <p className="font-mono text-[13px] text-[#868685] text-center py-6">
-                Couldn&apos;t load repos.{" "}
-                <a href="https://github.com/pandarudra?tab=repositories" target="_blank" rel="noreferrer" className="underline">
-                  View them on GitHub
+              <p className="text-center py-6 text-muted-foreground">
+                <Hand className="text-lg mr-2">couldn&apos;t reach GitHub.</Hand>
+                <a href="https://github.com/pandarudra?tab=repositories" target="_blank" rel="noreferrer" className="hit">
+                  <DrawablyUnderline stroke={ACCENT}>see them there instead</DrawablyUnderline>
                 </a>
               </p>
             ) : (
@@ -82,78 +78,77 @@ export const OthersSection = () => {
                       key={r.name}
                       type="button"
                       onClick={() => setOpen(r)}
-                      className="group flex items-center gap-2 h-11 px-3 rounded-xl text-left hover:bg-black/5 dark:hover:bg-white/5 transition-colors min-w-0"
+                      className="group flex items-center gap-2 h-11 px-3 text-left min-w-0 transition-colors hover:bg-foreground/5 focus-visible:outline-2 outline-offset-2"
                     >
-                      <Folder className="size-4 shrink-0 accent-text fill-current group-hover:hidden" />
+                      <Folder className="size-4 shrink-0 accent-text group-hover:hidden" />
                       <FolderOpen className="size-4 shrink-0 accent-text hidden group-hover:block" />
-                      <span className="font-mono text-[13px] text-[#454745] dark:text-[#a0a0a0] truncate">
+                      <Mono className="text-[14px] text-muted-foreground group-hover:text-foreground truncate">
                         {r.name}
-                      </span>
+                      </Mono>
                     </button>
                   ))}
                 </div>
                 {repos.length > PREVIEW && (
-                  <div className="flex justify-center mt-3 pt-3 border-t border-[#0e0f0c]/10 dark:border-white/10">
+                  <div className="flex justify-center mt-4 pt-4 border-t border-dashed border-foreground/20">
                     <button
                       type="button"
                       onClick={() => setShowAll((v) => !v)}
                       aria-expanded={showAll}
-                      className="inline-flex items-center gap-1.5 h-10 px-5 rounded-3xl bg-[#e8ebe6] dark:bg-[#0e0f0c] text-[13px] font-bold text-[#0e0f0c] dark:text-white hover:opacity-80 transition-opacity"
+                      className="inline-flex items-center gap-1.5 h-10 px-4 text-base text-foreground focus-visible:outline-2 outline-offset-2"
                     >
-                      {showAll ? "Show less" : `View all ${repos.length}`}
+                      <DrawablyUnderline key={String(showAll)} stroke={ACCENT}>
+                        {showAll ? "show less" : `ls -a  (${repos.length})`}
+                      </DrawablyUnderline>
                       <ChevronDown className={`size-4 transition-transform ${showAll ? "rotate-180" : ""}`} />
                     </button>
                   </div>
                 )}
               </>
             )}
-          </div>
+          </SketchCard>
         </FadeIn>
       </div>
 
       <Dialog open={!!open} onOpenChange={(o) => !o && setOpen(null)}>
-        <DialogContent className="rounded-3xl bg-white dark:bg-[#121311] border-[#0e0f0c]/10 dark:border-white/10 p-6 sm:p-8">
+        <DialogContent className="rounded-none border-0 bg-[#e8ebe6] dark:bg-[#0e0f0c] p-0 shadow-none">
           {open && (
-            <>
-              <div className="flex items-center gap-3">
-                <FolderOpen className="size-8 accent-text shrink-0" />
-                <DialogTitle className="text-2xl font-black text-[#0e0f0c] dark:text-white break-all">
+            <SketchCard className="p-6 sm:p-8 flex flex-col gap-4">
+              <div className="flex items-center gap-3 pr-6">
+                <FolderOpen className="size-7 accent-text shrink-0" />
+                <DialogTitle className="font-heading text-2xl font-normal text-foreground break-all">
                   {open.name}
                 </DialogTitle>
               </div>
-              <DialogDescription className="text-[#454745] dark:text-[#868685] font-medium leading-relaxed">
+              <DialogDescription className="text-base text-muted-foreground leading-relaxed">
                 {open.description || "No description provided."}
               </DialogDescription>
-              <div className="flex flex-wrap gap-4 font-mono text-[12px] text-[#868685]">
+              <Mono className="flex flex-wrap gap-4 text-xs text-muted-foreground">
                 {open.language && <span>{open.language}</span>}
                 <span className="inline-flex items-center gap-1">
                   <Star className="size-3.5" /> {open.stargazers_count}
                 </span>
                 <span>updated {new Date(open.pushed_at).toLocaleDateString()}</span>
-              </div>
-              <div className="flex flex-wrap gap-3">
+              </Mono>
+              <div className="flex flex-wrap items-center gap-6 pt-2">
                 <a
                   href={open.html_url}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 h-10 px-4 rounded-xl border border-[#0e0f0c]/10 dark:border-white/10 text-[13px] font-bold text-[#0e0f0c] dark:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
+                  className="hit inline-flex items-center gap-2 text-base text-foreground focus-visible:outline-2 outline-offset-4"
                 >
                   <Github className="size-4" />
-                  Source
+                  <DrawablyUnderline stroke={INK}>source</DrawablyUnderline>
                 </a>
                 {open.homepage && (
-                  <a
-                    href={open.homepage}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 h-10 px-4 rounded-xl accent-bg text-[13px] font-bold transition-colors"
-                  >
-                    <ExternalLink className="size-4" />
-                    Live
+                  <a href={open.homepage} target="_blank" rel="noreferrer" className="hit focus-visible:outline-2 outline-offset-4">
+                    <DrawablyCircle stroke={ACCENT} className="inline-flex items-center gap-2 px-4 py-1.5 text-base accent-text">
+                      <ExternalLink className="size-4" />
+                      live
+                    </DrawablyCircle>
                   </a>
                 )}
               </div>
-            </>
+            </SketchCard>
           )}
         </DialogContent>
       </Dialog>

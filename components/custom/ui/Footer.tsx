@@ -2,8 +2,25 @@
 
 import { useMsg } from "@/hooks";
 import { FadeIn } from "./FadeIn";
-import { motion } from "motion/react";
-import { Github, Linkedin, Mail, Send, Moon, Sun, Monitor, Twitter } from "lucide-react";
+import {
+  DrawablyButton,
+  DrawablyCircle,
+  DrawablyDivider,
+  DrawablyInput,
+  DrawablyTextarea,
+} from "drawably/react";
+import { ACCENT, Hand, INK, INK_FAINT, Mono, SectionHeader } from "./Sketch";
+import { sectionCopy } from "@/lib/section-copy";
+import {
+  Github,
+  Linkedin,
+  Mail,
+  Send,
+  Moon,
+  Sun,
+  Monitor,
+  Twitter,
+} from "lucide-react";
 import { useTheme } from "next-themes";
 import { useState, useSyncExternalStore } from "react";
 import { toast } from "sonner";
@@ -38,174 +55,173 @@ export const Footer = () => {
     }
   };
 
+  const socials = [
+    { href: "https://github.com/pandarudra", label: "GitHub", Icon: Github },
+    {
+      href: "https://www.linkedin.com/in/rudra826/",
+      label: "LinkedIn",
+      Icon: Linkedin,
+    },
+    { href: "mailto:rudrapanda8206@gmail.com", label: "Email", Icon: Mail },
+    { href: "https://x.com/rudra_826", label: "X", Icon: Twitter },
+  ];
+  const themes = [
+    { value: "light", label: "Light Theme", Icon: Sun },
+    { value: "dark", label: "Dark Theme", Icon: Moon },
+    { value: "system", label: "System Theme", Icon: Monitor },
+  ];
+
   return (
-    <footer id="contact" className="relative z-20 bg-white dark:bg-[#0e0f0c] border-t border-black/5 dark:border-white/5 pt-14 sm:pt-28 pb-10 sm:pb-16 px-6 overflow-hidden rounded-t-[24px]">
-      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-16 relative z-10">
+    <footer
+      id="contact"
+      className="relative pt-12 sm:pt-28 pb-24 sm:pb-14 px-5 sm:px-6"
+    >
+      <div className="max-w-6xl mx-auto">
+        <SectionHeader
+          index="10"
+          file="contact.sh"
+          title="Let's connect"
+          note="inbox is open"
+          copy={sectionCopy.contact}
+        />
 
-        {/* LEFT COLUMN: Contact Form (lg:col-span-7) */}
-        <div className="lg:col-span-7">
-          <FadeIn>
-            <div className="flex items-center gap-3 mb-4 sm:mb-6">
-              <h2 className="text-4xl sm:text-7xl font-black tracking-tight text-[#0e0f0c] dark:text-white">
-                Let&apos;s Connect
-              </h2>
-            </div>
-
-            <p className="text-[#454745] dark:text-[#868685] mb-6 sm:mb-10 max-w-lg text-base sm:text-xl font-medium leading-relaxed">
-              I&apos;m always open to discussing full-stack engineering roles, open-source initiatives, or contract projects. Drop me a line!
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
+          {/* LEFT: contact form */}
+          <FadeIn className="lg:col-span-7">
+            <p className="text-muted-foreground mb-6 sm:mb-8 max-w-lg text-base sm:text-xl leading-relaxed">
+              I&apos;m always open to discussing full-stack engineering roles,
+              open-source initiatives, or contract projects. Drop me a line!
             </p>
 
-            <form className="flex flex-col gap-5 max-w-xl" onSubmit={sendMessage}>
-              {/* Animated Email Input */}
-              <div className="relative group">
-                <input
+            <form
+              className="flex flex-col gap-5 sm:gap-6 max-w-xl"
+              onSubmit={sendMessage}
+            >
+              <label className="flex flex-col gap-2">
+                <Mono className="text-sm text-muted-foreground">--from</Mono>
+                <DrawablyInput
+                  stroke={INK}
                   type="email"
                   name="email"
-                  placeholder="Your email address"
+                  placeholder="you@somewhere.dev"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
-                  className="w-full px-6 py-4 rounded-[24px] bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[#0e0f0c] dark:text-white placeholder:text-black/40 dark:placeholder:text-white/40 focus:outline-none focus:ring-2 transition-all duration-300 group-hover:border-black/20 dark:group-hover:border-white/20"
-                  style={{ '--tw-ring-color': 'color-mix(in srgb, var(--ap) 40%, transparent)' } as React.CSSProperties}
+                  className="text-lg text-foreground"
                 />
-              </div>
+              </label>
 
-              {/* Animated Message Input */}
-              <div className="relative group">
-                <textarea
+              <label className="flex flex-col gap-2">
+                <Mono className="text-sm text-muted-foreground">--message</Mono>
+                <DrawablyTextarea
+                  stroke={INK}
                   name="message"
-                  placeholder="Your message"
+                  placeholder="What are we building?"
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   required
                   rows={4}
-                  className="w-full px-6 py-4 rounded-[24px] bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[#0e0f0c] dark:text-white placeholder:text-black/40 dark:placeholder:text-white/40 focus:outline-none focus:ring-2 transition-all duration-300 resize-none group-hover:border-black/20 dark:group-hover:border-white/20"
-                  style={{ '--tw-ring-color': 'color-mix(in srgb, var(--ap) 40%, transparent)' } as React.CSSProperties}
+                  className="text-lg text-foreground"
                 />
-              </div>
+              </label>
 
-              {/* Magical Send Button */}
-              <motion.button
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
+              <DrawablyButton
                 type="submit"
+                variant="solid"
+                stroke={ACCENT}
+                fill={ACCENT}
+                paper="var(--ap-fg)"
+                state={isSubmitting ? "loading" : "idle"}
                 disabled={isSubmitting}
-                className="group relative flex items-center justify-center gap-3 px-8 py-4 accent-bg font-black rounded-[24px] transition-all w-full sm:w-auto self-start shadow-lg cursor-pointer select-none"
+                className="self-start font-sans text-base font-bold"
               >
-                {isSubmitting ? (
-                  <span className="w-5 h-5 border-2 border-current border-t-transparent rounded-full animate-spin" />
-                ) : (
-                  <>
-                    <span>Send Message</span>
-                    <Send className="w-4 h-4 transform group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform duration-300" />
-                  </>
-                )}
-              </motion.button>
+                <span className="inline-flex items-center gap-3 px-4 py-2">
+                  {isSubmitting ? "Sending…" : "Send message"}
+                  <Send className="size-4" />
+                </span>
+              </DrawablyButton>
             </form>
           </FadeIn>
-        </div>
 
-        {/* RIGHT COLUMN: Socials & Dynamic Dock Theme (lg:col-span-5) */}
-        <div className="lg:col-span-5 flex flex-col justify-between h-full gap-8 sm:gap-16 lg:pl-8">
+          {/* RIGHT: socials + theme */}
+          <div className="lg:col-span-5 flex flex-col gap-8 sm:gap-12 lg:pl-8">
+            <FadeIn delay={0.15}>
+              <Mono className="block text-sm text-muted-foreground mb-5">
+                {"// elsewhere"}
+              </Mono>
+              <ul className="grid grid-cols-4 justify-items-center max-w-[300px] sm:flex sm:flex-wrap sm:max-w-none gap-y-4 sm:gap-x-8">
+                {socials.map(({ href, label, Icon }) => (
+                  <li key={label}>
+                    <a
+                      href={href}
+                      target={href.startsWith("http") ? "_blank" : undefined}
+                      rel="noreferrer"
+                      className="group inline-flex text-foreground transition-transform duration-200 hover:-translate-y-1 focus-visible:outline-2 outline-offset-4"
+                    >
+                      <DrawablyCircle
+                        stroke={INK}
+                        className="inline-flex size-12 items-center justify-center group-hover:accent-text"
+                      >
+                        <Icon className="size-6" />
+                      </DrawablyCircle>
+                      <span className="sr-only">{label}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <Hand className="hidden sm:inline-block mt-4 -rotate-2 text-base">
+                DMs work too
+              </Hand>
+            </FadeIn>
 
-          {/* Social Media Node Grid */}
-          <FadeIn delay={0.2}>
-            <h3 className="text-[13px] font-bold mb-4 sm:mb-6 accent-text tracking-widest uppercase">{`// Socials`}</h3>
-            <div className="flex flex-wrap gap-3 sm:gap-4">
-              
-              {/* GitHub Link */}
-              <motion.a
-                whileHover={{ y: -4 }}
-                href="https://github.com/pandarudra"
-                target="_blank"
-                rel="noreferrer"
-                className="p-4 sm:p-5 rounded-[24px] bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[#0e0f0c] dark:text-white hover:accent-bg hover:border-transparent transition-all duration-300 flex items-center justify-center"
-              >
-                <Github className="w-6 h-6" />
-                <span className="sr-only">GitHub</span>
-              </motion.a>
-
-              {/* LinkedIn Link */}
-              <motion.a
-                whileHover={{ y: -4 }}
-                href="https://www.linkedin.com/in/rudra826/"
-                target="_blank"
-                rel="noreferrer"
-                className="p-4 sm:p-5 rounded-[24px] bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[#0e0f0c] dark:text-white transition-all duration-300 flex items-center justify-center"
-              >
-                <Linkedin className="w-6 h-6" />
-                <span className="sr-only">LinkedIn</span>
-              </motion.a>
-
-              {/* Email Link */}
-              <motion.a
-                whileHover={{ y: -4 }}
-                href="mailto:rudrapanda8206@gmail.com"
-                className="p-4 sm:p-5 rounded-[24px] bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[#0e0f0c] dark:text-white transition-all duration-300 flex items-center justify-center"
-              >
-                <Mail className="w-6 h-6" />
-                <span className="sr-only">Email</span>
-              </motion.a>
-
-
-              {/* X Link */}
-              <motion.a
-                whileHover={{ y: -4 }}
-                href="https://x.com/rudra_826"
-                target="_blank"
-                rel="noreferrer"
-                className="p-4 sm:p-5 rounded-[24px] bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[#0e0f0c] dark:text-white transition-all duration-300 flex items-center justify-center"
-              >
-                <Twitter className="w-6 h-6" />
-                <span className="sr-only">X</span>
-              </motion.a>
-            </div>
-          </FadeIn>
-
-          {/* Apple-Style Glassmorphic Theme Dock */}
-          <FadeIn delay={0.3}>
-            <h3 className="text-[13px] font-bold mb-6 accent-text tracking-widest uppercase">{`// Theme`}</h3>
-            {mounted && (
-              <div className="flex bg-black/5 dark:bg-white/5 rounded-[24px] p-2 w-fit border border-black/10 dark:border-white/10 relative group">
-                
-                {/* Light mode select */}
-                <button
-                  onClick={() => setTheme("light")}
-                  className={`p-3 rounded-[24px] transition-all relative ${theme === "light" ? "accent-bg" : "text-[#454745] dark:text-[#868685] hover:text-[#0e0f0c] dark:hover:text-white hover:bg-black/10 dark:hover:bg-white/10"}`}
-                  aria-label="Light Theme"
+            <FadeIn delay={0.25}>
+              <Mono className="block text-sm text-muted-foreground mb-5">
+                {"// theme"}
+              </Mono>
+              {mounted && (
+                <div
+                  className="flex items-center gap-2"
+                  role="group"
+                  aria-label="Theme"
                 >
-                  <Sun className="w-5 h-5" />
-                </button>
-
-                {/* Dark mode select */}
-                <button
-                  onClick={() => setTheme("dark")}
-                  className={`p-3 rounded-[24px] transition-all relative ${theme === "dark" ? "accent-bg" : "text-[#454745] dark:text-[#868685] hover:text-[#0e0f0c] dark:hover:text-white hover:bg-black/10 dark:hover:bg-white/10"}`}
-                  aria-label="Dark Theme"
-                >
-                  <Moon className="w-5 h-5" />
-                </button>
-
-                {/* System mode select */}
-                <button
-                  onClick={() => setTheme("system")}
-                  className={`p-3 rounded-[24px] transition-all relative ${theme === "system" ? "accent-bg" : "text-[#454745] dark:text-[#868685] hover:text-[#0e0f0c] dark:hover:text-white hover:bg-black/10 dark:hover:bg-white/10"}`}
-                  aria-label="System Theme"
-                >
-                  <Monitor className="w-5 h-5" />
-                </button>
-              </div>
-            )}
-          </FadeIn>
-
-          {/* Copy block */}
-          <div className="mt-8 sm:mt-16 pt-6 sm:pt-8 border-t border-black/10 dark:border-white/10 text-[#454745] dark:text-[#868685] text-sm flex flex-col sm:flex-row justify-between gap-4 w-full font-medium">
-            <span>© {new Date().getFullYear()} Rudramadhab Panda. All rights reserved.</span>
+                  {themes.map(({ value, label, Icon }) => {
+                    const on = theme === value;
+                    const btn =
+                      "inline-flex size-12 items-center justify-center transition-colors focus-visible:outline-2";
+                    return (
+                      <button
+                        key={value}
+                        onClick={() => setTheme(value)}
+                        aria-label={label}
+                        aria-pressed={on}
+                        className={`${btn} ${on ? "accent-text" : "text-muted-foreground hover:text-foreground"}`}
+                      >
+                        {on ? (
+                          <DrawablyCircle
+                            key={value}
+                            stroke={ACCENT}
+                            className="inline-flex size-11 items-center justify-center"
+                          >
+                            <Icon className="size-5" />
+                          </DrawablyCircle>
+                        ) : (
+                          <Icon className="size-5" />
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </FadeIn>
           </div>
         </div>
 
+        <DrawablyDivider stroke={INK_FAINT} className="mt-12 sm:mt-24 mb-5" />
+        <div className="flex flex-col sm:flex-row justify-between gap-1.5 sm:gap-3 text-xs sm:text-sm text-muted-foreground">
+          <Mono>© {new Date().getFullYear()} Rudramadhab Panda</Mono>
+          <Mono>built by hand, rendered by Next.js</Mono>
+        </div>
       </div>
     </footer>
   );
 };
-

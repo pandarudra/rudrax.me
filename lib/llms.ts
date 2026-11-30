@@ -14,6 +14,7 @@ import {
   heroTags,
 } from "@/constants";
 import { certificates } from "@/constants/certificate.c";
+import { bullets, experienceBody, projectsBody, reposList, servicesBody, skillsBody, stat } from "./section-copy";
 
 type Repo = {
   name: string;
@@ -24,10 +25,7 @@ type Repo = {
 };
 
 const abs = (path: string) => new URL(path, SITE_URL).toString();
-const bullets = (items: string[]) => items.map((i) => `- ${i}`).join("\n");
 const repoSlug = (url: string) => url.split("/").pop()!.toLowerCase();
-const stat = (s: (typeof codingStats)[number]) =>
-  `${s.label}${s.highlight ? `: ${s.highlight}` : ""} (${s.value})`;
 
 const summary = `${profile.name} ("${profile.shortName}", GitHub: ${profile.handle}) is a ${profile.title.toLowerCase()} studying ${education.degree} at ${education.school}. Builds full-stack web products, real-time systems, and developer tools, with experience across React/Next.js/SvelteKit frontends, Node.js/NestJS backends, and AWS/Azure deployments.`;
 
@@ -130,47 +128,19 @@ ${profile.name} works across the stack: ${services.map((s) => s.title.toLowerCas
 
 ## Services
 
-${services.map((s) => `### ${s.title}\n\n${s.desc}`).join("\n\n")}
+${servicesBody()}
 
 ## Skills
 
-${skillCategories.map((c) => `### ${c.title}\n\n${bullets(c.skills)}`).join("\n\n")}
+${skillsBody()}
 
 ## Projects
 
-${projects
-  .map(
-    (p) => `### ${p.name}
-
-${p.desc}
-
-- Category: ${p.category}
-- Problem it solves: ${p.problem}
-- Status: ${p.live ? "Live" : "Source available on GitHub"}
-${p.live ? `- Website: ${p.live}\n` : ""}- GitHub: ${p.github}
-
-Key features:
-${bullets(p.features)}
-
-Technology stack: ${p.stack.join(", ")}`
-  )
-  .join("\n\n")}
+${projectsBody()}
 
 ## Experience
 
-${experiences
-  .map(
-    (e) => `### ${e.role}, ${e.company}
-
-- Dates: ${e.date}
-- Location: ${e.location}
-- Company page: ${e.companyUrl}
-- Technologies: ${e.tech.join(", ")}
-
-Responsibilities and contributions:
-${bullets(e.desc)}`
-  )
-  .join("\n\n")}
+${experienceBody()}
 
 ## Open Source
 
@@ -178,14 +148,7 @@ ${bullets(e.desc)}`
 - Hacktoberfest contributor (2024 and 2025 editions)
 ${
   repos.length
-    ? `\nOther public repositories:\n\n${repos
-        .map(
-          (r) =>
-            `- [${r.name}](${r.html_url})${r.language ? ` (${r.language})` : ""}${
-              r.description ? `: ${r.description.trim()}` : ""
-            }`
-        )
-        .join("\n")}`
+    ? `\nOther public repositories:\n\n${reposList(repos)}`
     : ""
 }
 

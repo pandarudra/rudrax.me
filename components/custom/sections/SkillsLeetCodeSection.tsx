@@ -2,17 +2,10 @@
 
 import React, { useEffect, useState } from "react";
 import { FadeIn } from "../ui/FadeIn";
-import { ExternalLink, Code2, BrainCog, Server, Layout, Database, Cloud } from "lucide-react";
+import { DrawablyCircle, DrawablyDivider, DrawablyUnderline } from "drawably/react";
+import { ACCENT, Hand, HandBar, INK_FAINT, Mono, SectionHeader, SketchCard, bitcount } from "../ui/Sketch";
+import { sectionCopy } from "@/lib/section-copy";
 import { leetcode_username, skillCategories } from "@/constants";
-
-const skillIcons: Record<string, React.ReactNode> = {
-  "Languages": <Code2 className="w-4 h-4" />,
-  "Core CS": <BrainCog className="w-4 h-4" />,
-  "Backend & Distributed Systems": <Server className="w-4 h-4" />,
-  "Frontend": <Layout className="w-4 h-4" />,
-  "Databases": <Database className="w-4 h-4" />,
-  "Cloud & Tools": <Cloud className="w-4 h-4" />,
-};
 
 interface LeetCodeData {
   totalSolved: number;
@@ -31,55 +24,6 @@ interface LeetCodeData {
   contestTopPercentage: number;
   contestParticipation: { rating: number; startTime: number }[];
 }
-
-const CircularProgress = ({ 
-  value, 
-  max, 
-  label, 
-  colorClass 
-}: { 
-  value: number; 
-  max: number; 
-  label: string; 
-  colorClass: string; 
-}) => {
-  const radius = 32;
-  const circumference = 2 * Math.PI * radius;
-  // Prevent division by zero
-  const safeMax = max > 0 ? max : 1; 
-  const strokeDashoffset = circumference - (value / safeMax) * circumference;
-
-  return (
-    <div className="flex flex-col items-center justify-center gap-3">
-      <div className="relative w-24 h-24 flex items-center justify-center">
-        <svg className="w-full h-full transform -rotate-90" viewBox="0 0 80 80">
-          <circle
-            cx="40"
-            cy="40"
-            r={radius}
-            className="stroke-[#0e0f0c]/10 dark:stroke-white/10"
-            strokeWidth="4"
-            fill="transparent"
-          />
-          <circle
-            cx="40"
-            cy="40"
-            r={radius}
-            className={`stroke-current ${colorClass}`}
-            strokeWidth="4"
-            fill="transparent"
-            strokeDasharray={circumference}
-            strokeDashoffset={strokeDashoffset}
-            strokeLinecap="round"
-            style={{ transition: "stroke-dashoffset 1.5s ease-in-out" }}
-          />
-        </svg>
-        <span className="absolute text-xl font-bold text-[#0e0f0c] dark:text-white">{value}</span>
-      </div>
-      <span className="text-sm font-medium text-[#454745] dark:text-[#868685]">{label}</span>
-    </div>
-  );
-};
 
 const ContestLineGraph = ({ data }: { data: { rating: number; startTime: number }[] }) => {
   if (!data || data.length === 0) return <div className="h-[120px]" />;
@@ -112,7 +56,7 @@ const ContestLineGraph = ({ data }: { data: { rating: number; startTime: number 
         <path
           d={linePath}
           fill="none"
-          className="stroke-[#ffb800]"
+          style={{ stroke: "var(--ap)" }}
           strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -122,15 +66,15 @@ const ContestLineGraph = ({ data }: { data: { rating: number; startTime: number 
           cx={lastX}
           cy={lastY}
           r="4"
-          fill="#fff"
-          className="stroke-[#ffb800]"
+          fill="var(--background)"
+          style={{ stroke: "var(--ap)" }}
           strokeWidth="2"
           vectorEffect="non-scaling-stroke"
         />
       </svg>
       {/* Label for the last point */}
       <div 
-        className="absolute px-2 py-1 bg-[#282828] border border-white/10 rounded-[6px] text-xs text-white font-mono"
+        className={`${bitcount.className} absolute text-sm accent-text`}
         style={{
           left: `100%`,
           top: `${(lastY / height) * 100}%`,
@@ -140,10 +84,10 @@ const ContestLineGraph = ({ data }: { data: { rating: number; startTime: number 
         {Math.round(data[data.length - 1].rating)}
       </div>
       
-      <div className="absolute bottom-[-10px] left-0 text-xs font-bold text-[#868685]">
+      <div className={`${bitcount.className} absolute -bottom-2.5 left-0 text-xs text-muted-foreground`}>
         2024
       </div>
-      <div className="absolute bottom-[-10px] right-0 text-xs font-bold text-[#868685]">
+      <div className={`${bitcount.className} absolute -bottom-2.5 right-0 text-xs text-muted-foreground`}>
         2025
       </div>
     </div>
@@ -171,8 +115,8 @@ const ContestBarChart = ({ topPercentage }: { topPercentage: number }) => {
           key={i}
           className={`flex-1 rounded-t-[2px] transition-all ${
             i === safeIndex 
-              ? "bg-[#ffb800]" // Highlight color
-              : "bg-[#0e0f0c]/20 dark:bg-white/20"
+              ? "accent-bg"
+              : "bg-foreground/15"
           }`}
           style={{ height: `${val * 100}%` }}
         />
@@ -263,180 +207,147 @@ export const SkillsLeetCodeSection = () => {
   }, []);
 
 
+
+  const pct = (a = 0, b = 1) => `${Math.min(100, (a / (b || 1)) * 100).toFixed(1)}%`;
+  const show = (v: React.ReactNode) => (loading ? "…" : v);
+  const difficulties = [
+    { label: "easy", solved: lcData?.easySolved, total: lcData?.totalEasy, color: "text-[#00b8a3]" },
+    { label: "medium", solved: lcData?.mediumSolved, total: lcData?.totalMedium, color: "text-[#ffc01e]" },
+    { label: "hard", solved: lcData?.hardSolved, total: lcData?.totalHard, color: "text-[#ef4743]" },
+  ];
+
   return (
-    <section id="skills" className="py-14 sm:py-32 bg-white dark:bg-[#121311] transition-colors duration-300 relative z-20 border-t border-[#0e0f0c]/5 dark:border-white/5">
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
+    <section id="skills" className="px-5 sm:px-6 py-12 sm:py-28 transition-colors duration-300 relative">
+      <div className="max-w-6xl mx-auto">
+        {/* SKILLS: a spec sheet, one row per category */}
+        <div>
+          <SectionHeader index="04" file="skills.json" title="Skills" note="tools, not buzzwords" copy={sectionCopy.skills} />
 
-        {/* SKILLS SECTION */}
-        <div className="mb-12 sm:mb-24">
-          <FadeIn>
-            <h2 className="text-4xl sm:text-5xl font-black tracking-tight text-[#0e0f0c] dark:text-white mb-6 sm:mb-10">
-              Skills
-            </h2>
-          </FadeIn>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+          <div>
             {skillCategories.map((category, idx) => (
-              <FadeIn key={category.title} delay={idx * 0.1} y={20}>
-                <div className="h-full p-5 sm:p-8 rounded-[24px] bg-[#e8ebe6] dark:bg-[#1a1b19] border border-[#0e0f0c]/5 dark:border-white/5 transition-all hover:border-[#0e0f0c]/10 dark:hover:border-white/10">
-                  <div className="flex items-center gap-3 mb-5 sm:mb-8">
-                    <div className="p-2 rounded-lg bg-white dark:bg-[#0e0f0c] text-[#454745] dark:text-[#a0a0a0] shadow-sm border border-[#0e0f0c]/5 dark:border-white/5">
-                      {skillIcons[category.title]}
-                    </div>
-                    <h3 className="text-[18px] sm:text-[20px] font-bold text-[#0e0f0c] dark:text-white">{category.title}</h3>
-                  </div>
-
-                  <div className="flex flex-wrap gap-2.5">
-                    {category.skills.map((skill) => (
-                      <span key={skill} className="px-3.5 py-1.5 rounded-lg bg-[#0e0f0c]/5 dark:bg-white/5 border border-[#0e0f0c]/10 dark:border-white/10 text-[13px] font-mono text-[#454745] dark:text-[#a0a0a0]">
+              <FadeIn key={category.title} delay={idx * 0.06}>
+                <div className="grid grid-cols-1 md:grid-cols-[340px_1fr] gap-x-10 gap-y-1.5 py-4 sm:py-7 items-baseline">
+                  <Mono className="text-sm sm:text-lg text-foreground">
+                    {category.title.toLowerCase().replace(/ & | /g, "_")}
+                    <span className="text-muted-foreground">/</span>
+                    <span className="ml-2 text-xs text-muted-foreground align-super">{category.skills.length}</span>
+                  </Mono>
+                  <ul className="flex flex-wrap gap-x-2 gap-y-1 text-base sm:text-xl text-muted-foreground">
+                    {category.skills.map((skill, i) => (
+                      <li key={skill} className="transition-colors hover:text-foreground">
                         {skill}
-                      </span>
+                        {i < category.skills.length - 1 && <span className="ml-2 text-foreground/25">/</span>}
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
+                {idx < skillCategories.length - 1 && <DrawablyDivider stroke={INK_FAINT} />}
               </FadeIn>
             ))}
           </div>
         </div>
 
-        {/* LEETCODE SECTION */}
+        {/* LEETCODE */}
         {(!loading && (!lcData || lcData.totalSolved === 0)) ? null : (
-          <div>
-            <FadeIn>
-              <h2 className="text-4xl sm:text-5xl font-black tracking-tight text-[#0e0f0c] dark:text-white mb-6 sm:mb-10">
-                LeetCode
-              </h2>
-            </FadeIn>
+          <div className="mt-14 sm:mt-32">
+            <SectionHeader index="05" file="leetcode.stats" title="LeetCode" note="pulled live from the API"
+              copy={lcData ? () => sectionCopy.leetcode(lcData, leetcode_username) : undefined}
+            />
 
-          {/* Main LeetCode Card (Total Solved & Rings) */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 mb-4 sm:mb-6">
-            {/* Left Card */}
-            <FadeIn delay={0.1} y={20}>
-              <div className="h-full p-6 sm:p-14 rounded-[24px] bg-[#e8ebe6] dark:bg-[#1a1b19] border border-[#0e0f0c]/5 dark:border-white/5 flex flex-col items-center justify-center relative transition-all hover:border-[#0e0f0c]/10 dark:hover:border-white/10">
-                <div className="text-center mb-5 sm:mb-10">
-                  <div className="text-5xl sm:text-7xl font-black text-[#0e0f0c] dark:text-white tracking-tighter">
-                    {loading ? "..." : lcData?.totalSolved || 0}
-                  </div>
-                  <div className="text-[15px] font-medium text-[#454745] dark:text-[#868685] mt-2">
-                    Problems Solved
-                  </div>
-                </div>
-
-                <div className="flex w-full justify-center gap-8 sm:gap-20">
-                  <div className="text-center">
-                    <div className="text-[13px] text-[#454745] dark:text-[#868685] mb-1">Acceptance</div>
-                    <div className="text-xl font-bold text-[#0e0f0c] dark:text-white">
-                      {loading ? "..." : `${lcData?.acceptanceRate}%`}
-                    </div>
-                  </div>
-                  
-                  <div className="w-[1px] bg-[#0e0f0c]/10 dark:bg-white/10"></div>
-                  
-                  <div className="text-center">
-                    <div className="text-[13px] text-[#454745] dark:text-[#868685] mb-1">Ranking</div>
-                    <div className="text-xl font-bold text-[#0e0f0c] dark:text-white">
-                      {loading ? "..." : lcData?.ranking?.toLocaleString()}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </FadeIn>
-
-            {/* Right Card */}
-            <FadeIn delay={0.2} y={20}>
-              <div className="h-full p-6 sm:p-12 rounded-[24px] bg-[#e8ebe6] dark:bg-[#1a1b19] border border-[#0e0f0c]/5 dark:border-white/5 flex flex-col justify-between transition-all hover:border-[#0e0f0c]/10 dark:hover:border-white/10">
-                <div className="flex-grow flex items-center justify-center gap-4 sm:gap-10 py-4">
-                  <CircularProgress
-                    value={loading ? 0 : lcData?.easySolved || 0}
-                    max={loading ? 1 : lcData?.totalEasy || 1}
-                    label="Easy"
-                    colorClass="text-[#00b8a3]"
-                  />
-                  <CircularProgress
-                    value={loading ? 0 : lcData?.mediumSolved || 0}
-                    max={loading ? 1 : lcData?.totalMedium || 1}
-                    label="Medium"
-                    colorClass="text-[#ffc01e]"
-                  />
-                  <CircularProgress
-                    value={loading ? 0 : lcData?.hardSolved || 0}
-                    max={loading ? 1 : lcData?.totalHard || 1}
-                    label="Hard"
-                    colorClass="text-[#ef4743]"
-                  />
-                </div>
-                
-                <div className="flex justify-end mt-8">
-                  <a 
-                    href={`https://leetcode.com/u/${leetcode_username}/`} 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="text-[13px] font-bold text-[#454745] dark:text-[#868685] hover:text-[#0e0f0c] dark:hover:text-white transition-colors flex items-center gap-1.5"
-                  >
-                    View on LeetCode <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                </div>
-              </div>
-            </FadeIn>
-          </div>
-
-          {/* Contest Stats Card */}
-          <FadeIn delay={0.3} y={20}>
-            <div className="w-full p-5 sm:p-10 rounded-[24px] bg-[#e8ebe6] dark:bg-[#1a1b19] border border-[#0e0f0c]/5 dark:border-white/5 transition-all hover:border-[#0e0f0c]/10 dark:hover:border-white/10">
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
-
-                {/* Contest Left side - Line Graph */}
-                <div className="lg:col-span-2 pr-0 lg:pr-8 border-r-0 lg:border-r border-[#0e0f0c]/5 dark:border-white/5 flex flex-col justify-between">
-                  <div className="flex flex-wrap gap-6 sm:gap-16">
-                    <div>
-                      <div className="text-[13px] font-bold text-[#454745] dark:text-[#868685] mb-1">Contest Rating</div>
-                      <div className="text-3xl font-black text-[#0e0f0c] dark:text-white">
-                        {loading ? "..." : Math.round(lcData?.contestRating || 0).toLocaleString()}
-                      </div>
-                    </div>
-                    <div>
-                      <div className="text-[13px] font-bold text-[#454745] dark:text-[#868685] mb-1">Global Ranking</div>
-                      <div className="text-xl font-bold text-[#0e0f0c] dark:text-white mt-2">
-                        {loading ? "..." : `${lcData?.contestGlobalRanking?.toLocaleString()}`}
-                        <span className="text-sm font-medium text-[#454745] dark:text-[#868685]">
-                           /{lcData?.totalParticipants?.toLocaleString()}
-                        </span>
-                      </div>
-                    </div>
-                    <div>
-                      <div className="text-[13px] font-bold text-[#454745] dark:text-[#868685] mb-1">Attended</div>
-                      <div className="text-xl font-bold text-[#0e0f0c] dark:text-white mt-2">
-                        {loading ? "..." : lcData?.contestAttend}
-                      </div>
-                    </div>
-                  </div>
-                  
-                  {!loading && lcData?.contestParticipation && (
-                    <ContestLineGraph data={lcData.contestParticipation} />
-                  )}
-                </div>
-
-                {/* Contest Right side - Bar Chart */}
-                <div className="flex flex-col justify-between">
+            <div className="grid grid-cols-1 md:grid-cols-[0.9fr_1.1fr] gap-5 sm:gap-8 mb-5 sm:mb-8">
+              <FadeIn delay={0.1}>
+                <SketchCard frameClassName="h-full" className="h-full p-5 sm:p-10 flex flex-col justify-between gap-6 sm:gap-8">
                   <div>
-                    <div className="text-[13px] font-bold text-[#454745] dark:text-[#868685] mb-1">Top</div>
-                    <div className="text-3xl font-black text-[#0e0f0c] dark:text-white">
-                      {loading ? "..." : `${lcData?.contestTopPercentage}%`}
-                    </div>
+                    <Mono className="block text-sm text-muted-foreground mb-4">{"// problems solved"}</Mono>
+                    <DrawablyCircle stroke={ACCENT} className="inline-block px-5 py-2">
+                      <Mono className="text-5xl sm:text-8xl text-foreground">{show(lcData?.totalSolved || 0)}</Mono>
+                    </DrawablyCircle>
                   </div>
-                  
-                  {!loading && lcData?.contestTopPercentage && (
-                    <ContestBarChart topPercentage={lcData.contestTopPercentage} />
-                  )}
-                </div>
+                  <dl className="grid grid-cols-2 gap-6">
+                    <div>
+                      <dt className="text-sm text-muted-foreground mb-1">Acceptance</dt>
+                      <dd><Mono className="text-2xl text-foreground">{show(`${lcData?.acceptanceRate}%`)}</Mono></dd>
+                    </div>
+                    <div>
+                      <dt className="text-sm text-muted-foreground mb-1">Ranking</dt>
+                      <dd><Mono className="text-2xl text-foreground">{show(lcData?.ranking?.toLocaleString())}</Mono></dd>
+                    </div>
+                  </dl>
+                </SketchCard>
+              </FadeIn>
 
-              </div>
+              <FadeIn delay={0.2}>
+                <SketchCard frameClassName="h-full" className="h-full p-5 sm:p-10 flex flex-col justify-between gap-6 sm:gap-8">
+                  <div className="space-y-5 sm:space-y-7">
+                    <Mono className="block text-sm text-muted-foreground">{"// by difficulty"}</Mono>
+                    {difficulties.map((d, i) => (
+                      <div key={d.label}>
+                        <div className="flex items-baseline justify-between mb-2">
+                          <Mono className={`text-lg ${d.color}`}>{d.label}</Mono>
+                          <Mono className="text-sm text-muted-foreground">
+                            {show(<><span className="text-foreground text-lg">{d.solved ?? 0}</span> / {d.total ?? 0}</>)}
+                          </Mono>
+                        </div>
+                        <HandBar pct={loading ? "0%" : pct(d.solved, d.total)} delay={0.15 * i} />
+                      </div>
+                    ))}
+                  </div>
+                  <a
+                    href={`https://leetcode.com/u/${leetcode_username}/`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hit self-end text-base text-muted-foreground hover:text-foreground transition-colors"
+                  >
+                    <DrawablyUnderline stroke={ACCENT}>view profile ↗</DrawablyUnderline>
+                  </a>
+                </SketchCard>
+              </FadeIn>
             </div>
-          </FadeIn>
 
+            {/* contest API is flaky; no card beats a card full of zeros */}
+            {(loading || (lcData?.contestAttend ?? 0) > 0) && (
+            <FadeIn delay={0.3}>
+              <SketchCard className="p-5 sm:p-10">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-12">
+                  <div className="lg:col-span-2 flex flex-col justify-between">
+                    <dl className="flex flex-wrap gap-8 sm:gap-14">
+                      <div>
+                        <dt className="text-sm text-muted-foreground mb-1">Contest rating</dt>
+                        <dd><Mono className="text-4xl accent-text">{show(Math.round(lcData?.contestRating || 0).toLocaleString())}</Mono></dd>
+                      </div>
+                      <div>
+                        <dt className="text-sm text-muted-foreground mb-1">Global ranking</dt>
+                        <dd>
+                          <Mono className="text-2xl text-foreground">{show(lcData?.contestGlobalRanking?.toLocaleString())}</Mono>
+                          <Mono className="text-sm text-muted-foreground"> / {lcData?.totalParticipants?.toLocaleString()}</Mono>
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="text-sm text-muted-foreground mb-1">Attended</dt>
+                        <dd><Mono className="text-2xl text-foreground">{show(lcData?.contestAttend)}</Mono></dd>
+                      </div>
+                    </dl>
+                    {!loading && lcData?.contestParticipation && (
+                      <ContestLineGraph data={lcData.contestParticipation} />
+                    )}
+                  </div>
+
+                  <div className="flex flex-col justify-between">
+                    <div>
+                      <p className="text-sm text-muted-foreground mb-1">Top</p>
+                      <Mono className="text-4xl text-foreground">{show(`${lcData?.contestTopPercentage}%`)}</Mono>
+                      <Hand className="ml-3 -rotate-3 text-base">of all contestants</Hand>
+                    </div>
+                    {!loading && lcData && lcData.contestTopPercentage > 0 && (
+                      <ContestBarChart topPercentage={lcData.contestTopPercentage} />
+                    )}
+                  </div>
+                </div>
+              </SketchCard>
+            </FadeIn>
+            )}
           </div>
         )}
-        
       </div>
     </section>
   );

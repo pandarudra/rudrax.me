@@ -1,8 +1,10 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { ArrowRight, Download, FileText, X } from "lucide-react";
+import { ArrowRight, Download, FileText, Sparkle, X } from "lucide-react";
 import { FadeIn } from "../ui/FadeIn";
+import { DrawablyCard, DrawablyCircle, DrawablyHighlight } from "drawably/react";
+import { ACCENT, Hand, INK, Mono } from "../ui/Sketch";
 import { motion, AnimatePresence } from "motion/react";
 import { useRouter } from "next/navigation";
 import {
@@ -270,26 +272,27 @@ const CleanDevCard = ({
   };
 
   return (
+    <DrawablyCard stroke={INK} className="w-full h-full">
     <div
-      className={`relative w-full h-full rounded-[24px] bg-white dark:bg-[#121311] border border-[#0e0f0c]/5 dark:border-white/5 shadow-2xl overflow-hidden flex flex-col font-mono transition-colors duration-300 ${
-        expanded ? "text-[15px] sm:text-[16px]" : "text-[13px] sm:text-[14px]"
+      className={`relative w-full h-full overflow-hidden flex flex-col font-mono transition-colors duration-300 ${
+        expanded ? "bg-white dark:bg-[#121311] text-[15px] sm:text-[16px]" : "bg-white/60 dark:bg-white/[0.03] text-[13px] sm:text-[14px]"
       }`}
     >
-      <div className="flex items-center gap-3 px-6 py-4 border-b border-[#0e0f0c]/5 dark:border-white/5 bg-[#e8ebe6]/40 dark:bg-black/20">
-        <div className="flex gap-2">
-          <button
-            type="button"
-            aria-label="Close"
-            onClick={(e) => {
-              e.stopPropagation();
-              onClose?.();
-            }}
-            className="size-3.5 rounded-full bg-[#d03238] cursor-pointer transition-transform hover:scale-110 active:scale-95"
-          />
-          <div className="size-3.5 rounded-full bg-[#ffd11a]"></div>
-          <div className="size-3.5 rounded-full bg-[#2ead4b]"></div>
-        </div>
-        <div className="text-[12px] font-bold text-[#868685] uppercase tracking-widest ml-2">Console</div>
+      <div className="flex items-center justify-between gap-3 px-6 py-4 border-b border-dashed border-foreground/20">
+        <Mono className="text-sm text-muted-foreground">
+          <span className="accent-text">node</span> — sandbox.js
+        </Mono>
+        <button
+          type="button"
+          aria-label="Close"
+          onClick={(e) => {
+            e.stopPropagation();
+            onClose?.();
+          }}
+          className="cursor-pointer text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-2"
+        >
+          <Mono className="text-sm">[x]</Mono>
+        </button>
       </div>
 
       <div
@@ -373,6 +376,7 @@ const CleanDevCard = ({
         <div className="h-2" />
       </div>
     </div>
+    </DrawablyCard>
   );
 };
 
@@ -394,58 +398,92 @@ export const HeroSection = () => {
   return (
     <section
       id="hero"
-      className="relative w-full min-h-screen flex flex-col justify-center pt-24 pb-10 sm:pt-32 sm:pb-24 overflow-hidden bg-[#e8ebe6] dark:bg-[#0e0f0c] transition-colors duration-300"
+      className="relative w-full md:min-h-[100dvh] flex flex-col justify-center pt-24 pb-6 sm:pt-32 sm:pb-24 overflow-hidden transition-colors duration-300"
     >
-      <div className="relative z-10 w-full px-6 md:px-12">
+      <div className="relative z-10 w-full px-5 sm:px-6 md:px-12">
         <div className="mx-auto grid w-full max-w-7xl items-center gap-8 sm:gap-16 lg:grid-cols-[1.15fr_0.85fr]">
-          <div className="text-center lg:text-left flex flex-col justify-center">
+          <div className="text-left flex flex-col justify-center">
 
-            <FadeIn y={18} delay={0.08}>
-              <h1 className="text-5xl sm:text-7xl md:text-[100px] lg:text-[120px] font-black leading-[0.85] tracking-tight mb-5 sm:mb-8 text-[#0e0f0c] dark:text-white font-sans">
-                Hi, I’m{" "}
-                <span className="accent-text">
+            <FadeIn y={10} delay={0.02}>
+              <Mono className="block mb-4 sm:mb-7 text-[13px] sm:text-base text-muted-foreground">
+                <span className="accent-text">~/rudra</span> $ whoami
+                <span aria-hidden className="ml-1 inline-block w-2.5 h-[1.1em] align-[-0.2em] bg-current motion-safe:animate-pulse" />
+              </Mono>
+            </FadeIn>
+
+            <FadeIn y={18} delay={0.08} className="relative">
+              <h1 className="text-5xl sm:text-7xl md:text-[100px] lg:text-[120px] font-black leading-[1.1] sm:leading-[0.95] tracking-tight mb-6 sm:mb-14 text-[#0e0f0c] dark:text-white font-sans">
+                Hi, I’m
+                <br />
+                <DrawablyCircle stroke={ACCENT} width={3} className="accent-text inline-block mt-3 ml-1 sm:mt-0 sm:ml-0 px-[0.12em] py-[0.04em]">
                   Rudra.
-                </span>
+                </DrawablyCircle>
               </h1>
+              {/* phones: short note in the empty space beside "Hi, I'm"; desktop keeps the longer one */}
+              <div aria-hidden className="absolute top-3 right-0 rotate-[8deg] sm:top-6 sm:right-[6%] lg:-top-6 lg:right-[8%] lg:rotate-6">
+                <Hand className="flex items-center gap-1.5 text-lg sm:text-xl lg:hidden">
+                  full-stack dev
+                  <Sparkle className="size-4 shrink-0" />
+                </Hand>
+                <Hand className="hidden lg:inline-block text-xl">
+                  full-stack dev,
+                  <br />
+                  breaks things, then fixes them
+                </Hand>
+              </div>
             </FadeIn>
 
             <FadeIn y={14} delay={0.18}>
-              <p className="text-lg sm:text-2xl text-[#454745] dark:text-[#868685] font-medium max-w-2xl mx-auto lg:mx-0 mb-6 sm:mb-10 leading-relaxed tracking-tight">
-               I build digital experiences that don't just work, they resonate. From lightning-fast interfaces to battle-tested backend systems, I create products that are elegant, scalable, and impossible to ignore.    </p>
+              <p className="text-base sm:text-2xl text-[#454745] dark:text-[#868685] font-medium max-w-2xl mb-6 sm:mb-10 leading-relaxed tracking-tight">
+                               I build digital experiences that don&apos;t just work, they resonate. From lightning-fast interfaces to battle-tested backend systems, I create products that are{" "}
+                <DrawablyHighlight stroke={ACCENT} fill={ACCENT} className="text-[#0e0f0c] dark:text-white">
+                  elegant, scalable
+                </DrawablyHighlight>
+                , and impossible to ignore.
+              </p>
             </FadeIn>
 
             <FadeIn
               y={8}
               delay={0.26}
-              className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-5 flex-wrap"
+              className="grid grid-cols-2 gap-3 sm:flex sm:flex-row sm:items-center sm:gap-5 sm:flex-wrap"
             >
-              <a
-                href="mailto:rudrapanda8206@gmail.com"
-                className="w-full sm:w-auto group inline-flex h-12 sm:h-14 items-center justify-center gap-2 rounded-[24px] accent-bg px-8 text-[15px] sm:text-[16px] font-bold transition-all hover:scale-105 active:scale-95 shadow-lg"
-              >
-                Get In Touch
-              </a>
-              <a
-                href="/blog"
-                onClick={(e) => {
-                  e.preventDefault();
+              <span className="group relative col-span-2 inline-flex w-full sm:w-auto">
+                <span aria-hidden className="absolute inset-0 translate-x-1.5 translate-y-1.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5">
+                  <DrawablyCard stroke={INK} className="h-full w-full" />
+                </span>
+                <a
+                  href="mailto:rudrapanda8206@gmail.com"
+                  className="relative w-full inline-flex h-12 sm:h-14 items-center justify-center gap-2 accent-bg px-8 font-sans text-[15px] sm:text-[16px] font-bold transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5 active:translate-x-1.5 active:translate-y-1.5 focus-visible:outline-2 outline-offset-4"
+                >
+                  Get In Touch
+                </a>
+              </span>
+              <DrawablyCard stroke={INK} className="w-full sm:w-auto">
+                <a
+                  href="/blog"
+                  onClick={(e) => {
+                    e.preventDefault();
 
-                  router.push("/blog");
-                }}
-                className="w-full sm:w-auto group inline-flex h-12 sm:h-14 items-center justify-center gap-2 rounded-[24px] border-2 border-[#0e0f0c] dark:border-white bg-transparent px-8 text-[15px] sm:text-[16px] font-bold text-[#0e0f0c] dark:text-white transition-all hover:bg-[#0e0f0c] hover:text-white dark:hover:bg-white dark:hover:text-[#0e0f0c] hover:scale-105 active:scale-95 cursor-pointer"
-              >
-                Explore Blogs
-                <ArrowRight className="size-5 transition-transform group-hover:translate-x-1" />
-              </a>
+                    router.push("/blog");
+                  }}
+                  className="group w-full inline-flex h-12 sm:h-14 items-center justify-center gap-2 px-3 sm:px-8 font-sans text-[14px] min-[380px]:text-[15px] sm:text-[16px] whitespace-nowrap font-bold text-[#0e0f0c] dark:text-white transition-colors hover:bg-foreground/5 cursor-pointer focus-visible:outline-2 outline-offset-4"
+                >
+                  Explore Blogs
+                  <ArrowRight className="size-5 transition-transform group-hover:translate-x-1" />
+                </a>
+              </DrawablyCard>
 
-              <button
-                type="button"
-                onClick={() => setResumeOpen(true)}
-                className="w-full sm:w-auto group inline-flex h-12 sm:h-14 items-center justify-center gap-2 rounded-[24px] border-2 border-[#0e0f0c] dark:border-white bg-transparent px-8 text-[15px] sm:text-[16px] font-bold text-[#0e0f0c] dark:text-white transition-all hover:bg-[#0e0f0c] hover:text-white dark:hover:bg-white dark:hover:text-[#0e0f0c] hover:scale-105 active:scale-95 cursor-pointer"
-              >
-                Resume
-                <FileText className="size-5" />
-              </button>
+              <DrawablyCard stroke={INK} className="w-full sm:w-auto">
+                <button
+                  type="button"
+                  onClick={() => setResumeOpen(true)}
+                  className="w-full inline-flex h-12 sm:h-14 items-center justify-center gap-2 px-3 sm:px-8 font-sans text-[14px] min-[380px]:text-[15px] sm:text-[16px] whitespace-nowrap font-bold text-[#0e0f0c] dark:text-white transition-colors hover:bg-foreground/5 cursor-pointer focus-visible:outline-2 outline-offset-4"
+                >
+                  Resume
+                  <FileText className="size-5" />
+                </button>
+              </DrawablyCard>
 
             </FadeIn>
 
@@ -487,7 +525,12 @@ export const HeroSection = () => {
 
           </div>
 
-          <FadeIn  y={12} delay={0.22} className="w-full hidden md:flex justify-center lg:justify-end ">
+          <FadeIn  y={12} delay={0.22} className="relative w-full hidden md:flex justify-center lg:justify-end ">
+            {!devCardFocused && (
+              <Hand className="absolute -top-10 left-2 lg:left-auto lg:right-6 -rotate-3 text-lg">
+                psst, it runs real JS ↓
+              </Hand>
+            )}
             {/* Centering happens via flexbox on this wrapper, not a manual transform —
                 Framer Motion's `layout` prop owns `transform` for its own FLIP
                 animation, so a hand-set translate would just get overwritten. */}

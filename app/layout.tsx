@@ -1,6 +1,6 @@
 
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Gilda_Display, Headland_One } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -19,6 +19,18 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+});
+
+const gilda = Gilda_Display({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-gilda",
+});
+
+const headland = Headland_One({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-headland",
 });
 
 const lf = localFont({
@@ -61,7 +73,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${lf.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${lf.variable} ${gilda.variable} ${headland.variable} antialiased`}
       >
         <ThemeProvider
           attribute="class"

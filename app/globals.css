@@ -4,62 +4,6 @@
 
 
 
-/* Tosh font family — only the weights actually used on the page (400, 500, 700).
-   Thin (100), Light (300), Black (900), and the variable-font files are excluded
-   to avoid downloading ~1.4 MB of unused font data. */
-
-/* Tosh A */
-@font-face {
-  font-family: "Tosh A";
-  src: url("/fonts/Tosh%20Font%20Family/TRYToshA-Regular-BF677df27a66806.ttf")
-    format("truetype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Tosh A";
-  src: url("/fonts/Tosh%20Font%20Family/TRYToshA-Medium-BF677df27a6785d.ttf")
-    format("truetype");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Tosh A";
-  src: url("/fonts/Tosh%20Font%20Family/TRYToshA-Bold-BF677df27a68b37.ttf")
-    format("truetype");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* Tosh B */
-@font-face {
-  font-family: "Tosh B";
-  src: url("/fonts/Tosh%20Font%20Family/TRYToshB-Regular-BF677df27a4c491.ttf")
-    format("truetype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Tosh B";
-  src: url("/fonts/Tosh%20Font%20Family/TRYToshB-Medium-BF677df27a667bb.ttf")
-    format("truetype");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Tosh B";
-  src: url("/fonts/Tosh%20Font%20Family/TRYToshB-Bold-BF677df279b315e.ttf")
-    format("truetype");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
 .bbh-bogle-regular {
   font-family: "BBH Bogle", sans-serif;
   font-weight: 400;
@@ -69,11 +13,16 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --animate-marquee: marquee 45s linear infinite;
+  @keyframes marquee {
+    to { transform: translateX(-33.3333%); }
+  }
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-lf: var(--font-lf);
+  --font-heading: var(--font-headland);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -210,8 +159,7 @@
   body {
     @apply bg-background text-foreground;
     font-family:
-      "Tosh A",
-      "Tosh B",
+      var(--font-gilda),
       "BBH Bogle",
       system-ui,
       -apple-system,
@@ -289,3 +237,61 @@
   border-color: #0e0f0c;
 }
 
+
+/* ── Drawably overrides ──────────────────────────────────────────────────────
+   drawably/style.css is unlayered, so it beats Tailwind utilities. `body` adds
+   specificity so the site's fonts and layout win over the library defaults. */
+body :is(.drawably-host, .drawably-button) {
+  font-family: inherit;
+}
+body .drawably-card {
+  padding: 0;
+}
+body :is(.drawably-inputbox, .drawably-textarea) {
+  display: block;
+}
+body :is(.drawably-inputbox, .drawably-textarea) :is(input, textarea) {
+  padding: 14px 18px;
+}
+body :is(.drawably-inputbox, .drawably-textarea) :is(input, textarea)::placeholder {
+  color: var(--muted-foreground);
+}
+
+/* Faint graph-paper grid — the sketchbook surface every section sits on. */
+.paper-grid {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--foreground) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--foreground) 5%, transparent) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* The marker wash multiplies onto paper; on a dark page that hides it, so screen instead. */
+.dark .drawably-svg .drawably-wash {
+  mix-blend-mode: screen;
+  stroke-opacity: 0.55;
+}
+
+/* Badges: keep the sketch, drop the library's fixed 12px mono so tags are readable. */
+body .drawably-badge {
+  font-size: 13px;
+  line-height: 1.6;
+  padding: 2px 10px;
+  color: var(--muted-foreground);
+}
+
+/* Grows a small inline link's tap area to ~44px without moving layout. */
+.hit {
+  position: relative;
+}
+.hit::after {
+  content: "";
+  position: absolute;
+  inset: -12px -8px;
+}
+
+/* Phones: lighter pen so sketched frames don't crowd a narrow screen. */
+@media (max-width: 639px) {
+  body :is(.drawably-card, .drawably-inputbox, .drawably-textarea) .drawably-svg path {
+    stroke-width: 1.25;
+  }
+}

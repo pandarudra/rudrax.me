@@ -2,121 +2,82 @@
 
 import { AnimatedText } from "../ui/AnimatedText";
 import { FadeIn } from "../ui/FadeIn";
-import { motion } from "motion/react";
-import {
-  GraduationCap,
-  Trophy,
-  Code2,
-  Award,
-  ChevronRight,
-  BookOpen
-} from "lucide-react";
+import { DrawablyCircle, DrawablyList } from "drawably/react";
+import { ACCENT, Hand, HandBar, INK, Mono, SectionHeader, SketchCard } from "../ui/Sketch";
+import { sectionCopy } from "@/lib/section-copy";
 import { profile, education, codingStats, milestones } from "@/constants";
 
 export const AboutSection = () => {
   return (
-    <section id="about" className="relative sm:min-h-screen flex flex-col justify-center px-6 py-14 sm:py-28 bg-[#e8ebe6] dark:bg-[#0e0f0c] overflow-hidden border-t border-[#0e0f0c]/5 dark:border-white/5 transition-colors duration-300">
-      <div className="max-w-6xl mx-auto w-full z-10">
-        <FadeIn>
-          <div className="flex flex-col items-center text-center mb-8 sm:mb-20">
-            <h2 className="text-4xl sm:text-7xl font-black tracking-tight text-[#0e0f0c] dark:text-white">
-              About Me
-            </h2>
-          </div>
-        </FadeIn>
+    <section
+      id="about"
+      className="relative px-5 sm:px-6 py-12 sm:py-28 transition-colors duration-300"
+    >
+      <div className="max-w-6xl mx-auto w-full">
+        <SectionHeader index="01" file="about.md" title="About me" note="the short version" copy={sectionCopy.about} />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 w-full items-stretch">
-
-          {/* LEFT COLUMN: Philosophy & Interactive Code Stats */}
-          <div className="lg:col-span-7 flex flex-col gap-4 sm:gap-6">
-
-            {/* Philosophy Card */}
-            <FadeIn delay={0.1} className="p-8 sm:p-10 bg-white dark:bg-[#121311] border border-[#0e0f0c]/5 dark:border-white/5 rounded-[24px] hidden md:flex flex-col justify-between flex-1 shadow-sm transition-all duration-300 hover:shadow-xl">
-              <div>
-                <span className="text-[11px] font-bold uppercase tracking-widest accent-text mb-5 block">Core Philosophy</span>
-                <AnimatedText
-                  text={profile.philosophy}
-                  className="text-2xl sm:text-3xl font-black leading-relaxed text-[#0e0f0c] dark:text-white"
-                />
-              </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-10 lg:gap-14">
+          {/* LEFT: philosophy + stats */}
+          <div className="lg:col-span-7 flex flex-col gap-5 sm:gap-10">
+            <FadeIn delay={0.1} className="relative">
+              <Mono className="block mb-3 sm:mb-4 text-sm text-muted-foreground">{"// core philosophy"}</Mono>
+              <AnimatedText
+                text={profile.philosophy}
+                className="text-[19px] sm:text-[34px] leading-[1.45] text-foreground"
+              />
             </FadeIn>
 
-            {/* coding metrics */}
-            <FadeIn delay={0.2} className="p-5 sm:p-10 bg-white dark:bg-[#121311] border border-[#0e0f0c]/5 dark:border-white/5 rounded-[24px] shadow-sm transition-all hover:shadow-xl">
-              <div className="flex items-center gap-3 mb-5 sm:mb-8">
-                <Code2 className="w-6 h-6 accent-text" />
-                <h3 className="text-lg sm:text-xl font-black text-[#0e0f0c] dark:text-white">Competitive & Algo Stats</h3>
-              </div>
-
-              <div className="space-y-4 sm:space-y-6">
-                {codingStats.map((stat, i) => (
-                  <div key={stat.label}>
-                    <div className="flex justify-between text-[14px] mb-2 font-bold">
-                      <span className="text-[#0e0f0c] dark:text-white">
-                        {stat.label}
-                        {stat.highlight && <>: <span className="accent-text">{stat.highlight}</span></>}
-                      </span>
-                      <span className="text-[#454745] dark:text-[#868685]">{stat.value}</span>
+            <FadeIn delay={0.2}>
+              <SketchCard className="p-5 sm:p-8">
+                <Mono className="block mb-6 text-sm text-muted-foreground">{"// competitive.stats"}</Mono>
+                <div className="space-y-5 sm:space-y-6">
+                  {codingStats.map((stat, i) => (
+                    <div key={stat.label}>
+                      <div className="flex items-baseline justify-between gap-4 mb-2">
+                        <span className="text-base sm:text-lg text-foreground">
+                          {stat.label}
+                          {stat.highlight && (
+                            <Mono className="ml-2 accent-text text-lg">{stat.highlight}</Mono>
+                          )}
+                        </span>
+                        <Mono className="text-sm text-muted-foreground text-right">{stat.value}</Mono>
+                      </div>
+                      <HandBar pct={stat.width} delay={0.1 * (i + 1)} />
                     </div>
-                    <div className="w-full bg-black/5 dark:bg-white/5 h-2 rounded-full overflow-hidden">
-                      <motion.div
-                        initial={{ width: 0 }}
-                        whileInView={{ width: stat.width }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 1.2, ease: "easeOut", delay: 0.1 * (i + 1) }}
-                        className="accent-bg h-full rounded-full"
-                      />
-                    </div>
-                  </div>
-                ))}
-              </div>
+                  ))}
+                </div>
+              </SketchCard>
             </FadeIn>
           </div>
 
-          {/* RIGHT COLUMN: Education & Achievements (lg:col-span-5) */}
-          <div className="lg:col-span-5 flex flex-col gap-4 sm:gap-6">
-
-            {/* Education Card */}
-            <FadeIn delay={0.3} className="p-5 sm:p-10 bg-white dark:bg-[#121311] border border-[#0e0f0c]/5 dark:border-white/5 rounded-[24px] shadow-sm transition-all hover:shadow-xl">
-              <div className="flex items-center gap-3 mb-5 sm:mb-8">
-                <GraduationCap className="w-6 h-6 accent-text" />
-                <h3 className="text-lg sm:text-xl font-black text-[#0e0f0c] dark:text-white">Education</h3>
-              </div>
-
-              <div>
-                <p className="text-lg sm:text-2xl font-black text-[#0e0f0c] dark:text-white mb-2">{education.degree}</p>
-                <div className="flex items-center gap-2 text-[#454745] dark:text-[#868685] text-[15px] font-bold mb-4 sm:mb-6">
-                  <BookOpen className="w-4 h-4" />
-                  <span>{education.school}</span>
+          {/* RIGHT: education + milestones */}
+          <div className="lg:col-span-5 flex flex-col gap-5 sm:gap-10">
+            <FadeIn delay={0.3}>
+              <SketchCard className="p-5 sm:p-8">
+                <Mono className="block mb-5 text-sm text-muted-foreground">{"// education"}</Mono>
+                <p className="font-heading text-xl sm:text-2xl text-foreground mb-2">{education.degree}</p>
+                <p className="text-base text-muted-foreground mb-5 sm:mb-6">{education.school}</p>
+                <div className="flex items-center gap-4">
+                  <DrawablyCircle stroke={ACCENT} className="px-3 py-1">
+                    <Mono className="text-lg text-foreground whitespace-nowrap">CGPA {education.cgpa}</Mono>
+                  </DrawablyCircle>
+                  <Hand className="rotate-2 text-base">not bad, right?</Hand>
                 </div>
-
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-[24px] accent-tint text-[14px] font-black accent-text">
-                  <Award className="w-4 h-4" />
-                  <span>CGPA: {education.cgpa}</span>
-                </div>
-              </div>
+              </SketchCard>
             </FadeIn>
 
-            {/* Achievements Card */}
-            <FadeIn delay={0.4} className="p-5 sm:p-10 bg-white dark:bg-[#121311] border border-[#0e0f0c]/5 dark:border-white/5 rounded-[24px] flex-1 shadow-sm transition-all hover:shadow-xl">
-              <div className="flex items-center gap-3 mb-5 sm:mb-8">
-                <Trophy className="w-6 h-6 accent-text" />
-                <h3 className="text-lg sm:text-xl font-black text-[#0e0f0c] dark:text-white">Key Milestones</h3>
-              </div>
-
-              <ul className="space-y-4 sm:space-y-6">
-                {milestones.map((m) => (
-                  <li key={m.title} className="flex items-start gap-4 group/item">
-                    <div className="mt-1 accent-tint p-1.5 rounded-full accent-text group-hover/item:scale-110 transition-transform">
-                      <ChevronRight className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <span className="text-[16px] font-black text-[#0e0f0c] dark:text-white">{m.title}</span>
-                      <p className="text-[14px] text-[#454745] dark:text-[#868685] font-medium mt-1">{m.desc}</p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
+            <FadeIn delay={0.4}>
+              <SketchCard className="p-5 sm:p-8">
+                <Mono className="block mb-5 text-sm text-muted-foreground">{"// milestones"}</Mono>
+                <DrawablyList stroke={INK} marker="check" className="space-y-4 sm:space-y-5">
+                  {milestones.map((m) => (
+                    <li key={m.title}>
+                      <span className="block font-heading text-base sm:text-lg text-foreground">{m.title}</span>
+                      <span className="block text-[15px] text-muted-foreground mt-1">{m.desc}</span>
+                    </li>
+                  ))}
+                </DrawablyList>
+              </SketchCard>
             </FadeIn>
           </div>
         </div>

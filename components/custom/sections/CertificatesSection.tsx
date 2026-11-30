@@ -2,25 +2,12 @@
 
 import React, { useRef, useState, useEffect } from "react";
 import { FadeIn } from "../ui/FadeIn";
-import { ArrowRight, Award, ChevronLeft, ChevronRight } from "lucide-react";
+import { Award, ChevronLeft, ChevronRight } from "lucide-react";
+import { DrawablyButton, DrawablyUnderline } from "drawably/react";
+import { ACCENT, INK, Mono, SectionHeader, SketchCard } from "../ui/Sketch";
 import { certificates } from "@/constants/certificate.c";
+import { sectionCopy } from "@/lib/section-copy";
 
-
-const getBgClass = (iconColor: string) => {
-  if (iconColor.includes("blue")) return "bg-blue-500/10 border-blue-500/20";
-  if (iconColor.includes("slate")) return "bg-slate-500/10 border-slate-500/20";
-  if (iconColor.includes("emerald")) return "bg-emerald-500/10 border-emerald-500/20";
-  if (iconColor.includes("rose")) return "bg-rose-500/10 border-rose-500/20";
-  return "bg-black/5 dark:bg-white/5 border-black/10 dark:border-white/10";
-};
-
-const getIconClass = (iconColor: string) => {
-  if (iconColor.includes("blue")) return "text-blue-600 dark:text-blue-400";
-  if (iconColor.includes("slate")) return "text-slate-600 dark:text-slate-400";
-  if (iconColor.includes("emerald")) return "text-emerald-600 dark:text-emerald-400";
-  if (iconColor.includes("rose")) return "text-rose-600 dark:text-rose-400";
-  return "text-[#0e0f0c] dark:text-white";
-};
 
 interface CertificateData {
   title: string;
@@ -32,46 +19,37 @@ interface CertificateData {
   image_url?: string;
 }
 
-const StaticCard = ({ cert }: { cert: CertificateData }) => {
-  const bgClass = getBgClass(cert.iconColor);
-  const iconColor = getIconClass(cert.iconColor);
-
-  return (
-    <div className={`flex-shrink-0 w-65 sm:w-[360px] h-52.5 sm:h-60 p-5 sm:p-8 rounded-[24px] border ${bgClass} flex flex-col justify-between items-start transition-all duration-300 hover:border-[#0e0f0c]/20 dark:hover:border-white/20`}>
+const StaticCard = ({ cert, tilt }: { cert: CertificateData; tilt: string }) => (
+  <div className={`${tilt} transition-transform duration-300 hover:rotate-0 hover:-translate-y-1`}>
+    <SketchCard className="w-64 sm:w-90 h-48 sm:h-60 p-5 sm:p-7 flex flex-col justify-between">
       <div className="w-full">
         {cert.image_url ? (
-          <div className="w-10 h-10 sm:w-12 sm:h-12 mb-4 sm:mb-6 rounded-full overflow-hidden bg-white/50 dark:bg-black/50 p-1">
-            <img src={cert.image_url} alt={cert.title} className="w-full h-full object-contain" />
-          </div>
+          <img src={cert.image_url} alt="" className="size-11 sm:size-12 mb-4 object-contain" />
         ) : (
-          <div className={`p-3 rounded-[14px] bg-white dark:bg-[#0a0a0a] w-fit mb-4 sm:mb-6 shadow-sm border border-[#0e0f0c]/5 dark:border-white/5`}>
-            <Award className={`w-5 h-5 ${iconColor}`} />
-          </div>
+          <Award className="size-7 mb-4 accent-text" aria-hidden />
         )}
-
-        <h3 className="text-[18px] sm:text-[20px] font-bold mb-2 text-[#0e0f0c] dark:text-white tracking-tight leading-snug line-clamp-2">{cert.title}</h3>
-        <p className="text-[#454745] dark:text-[#868685] font-medium text-[13px] truncate">
-          {cert.issuer}
-        </p>
+        <h3 className="font-heading text-lg sm:text-xl mb-1.5 text-foreground leading-snug line-clamp-2">
+          {cert.title}
+        </h3>
+        <p className="text-[15px] text-muted-foreground truncate">{cert.issuer}</p>
       </div>
 
-      <div className="w-full flex justify-between">
-        <span className="text-[13px] font-bold text-[#0e0f0c] dark:text-white">
-          {cert.date}
-        </span>
-        <a
-          href={cert.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-xs md:text-sm cursor-pointer hover:underline underline-offset-4 flex items-center gap-2 font-bold text-[#0e0f0c] dark:text-white"
-        >
-          View
-          <ArrowRight className="size-3" />
-        </a>
+      <div className="w-full flex items-baseline justify-between">
+        <Mono className="text-sm text-muted-foreground">{cert.date}</Mono>
+        {cert.url && (
+          <a
+            href={cert.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hit text-base text-foreground focus-visible:outline-2 outline-offset-4"
+          >
+            <DrawablyUnderline stroke={ACCENT}>verify ↗</DrawablyUnderline>
+          </a>
+        )}
       </div>
-    </div>
-  );
-};
+    </SketchCard>
+  </div>
+);
 
 export const CertificatesSection = () => {
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -125,51 +103,38 @@ export const CertificatesSection = () => {
     }
   };
 
+  const tilts = ["-rotate-1", "rotate-1", "rotate-0", "-rotate-[0.5deg]"];
+
   return (
-    <section id="certificates" className="py-14 sm:py-32 bg-[#e8ebe6] dark:bg-[#0e0f0c] transition-colors duration-300 relative z-20 border-t border-[#0e0f0c]/5 dark:border-white/5 overflow-hidden">
-      <div className="max-w-[1400px] mx-auto">
-        <FadeIn>
-          <div className="flex items-center justify-between px-6 lg:px-12 mb-6 sm:mb-12">
-            <h2 className="text-4xl sm:text-5xl font-black tracking-tight text-[#0e0f0c] dark:text-white">
-              Certificates
-            </h2>
+    <section id="certificates" className="px-5 sm:px-6 py-12 sm:py-28 transition-colors duration-300 relative overflow-hidden">
+      <div className="max-w-6xl mx-auto">
+        <div className="flex items-end justify-between gap-6">
+          <SectionHeader index="09" file="certs.pem" title="Certificates" note="the paper trail" copy={() => sectionCopy.certificates(allCertificates)} />
+          <div className="hidden sm:flex items-center gap-3 mb-16 shrink-0">
+            <DrawablyButton stroke={INK} onClick={() => scroll("left")} aria-label="Scroll left" className="size-11 text-foreground">
+              <ChevronLeft className="size-5" />
+            </DrawablyButton>
+            <DrawablyButton stroke={INK} onClick={() => scroll("right")} aria-label="Scroll right" className="size-11 text-foreground">
+              <ChevronRight className="size-5" />
+            </DrawablyButton>
+          </div>
+        </div>
+      </div>
 
-            <div className="flex items-center gap-3">
-              <button
-                onClick={() => scroll('left')}
-                className="size-9 sm:size-10 rounded-full border border-[#0e0f0c]/10 dark:border-white/10 flex items-center justify-center text-[#0e0f0c] dark:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-colors active:scale-95"
-                aria-label="Scroll left"
-              >
-                <ChevronLeft className="size-5" />
-              </button>
-              <button
-                onClick={() => scroll('right')}
-                className="size-9 sm:size-10 rounded-full border border-[#0e0f0c]/10 dark:border-white/10 flex items-center justify-center text-[#0e0f0c] dark:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-colors active:scale-95"
-                aria-label="Scroll right"
-              >
-                <ChevronRight className="size-5" />
-              </button>
+      <div className="max-w-6xl mx-auto">
+        <div
+          ref={scrollRef}
+          className="flex gap-4 sm:gap-8 overflow-x-auto snap-x snap-mandatory pt-3 pb-6 sm:pb-8 px-1 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+        >
+          {allCertificates.map((cert, i) => (
+            <div key={cert.title} className="snap-start shrink-0">
+              <FadeIn delay={0.05} y={20}>
+                <StaticCard cert={cert} tilt={tilts[i % tilts.length]} />
+              </FadeIn>
             </div>
-          </div>
-        </FadeIn>
-
-        <div className="relative w-full pl-6 lg:pl-12">
-          <div
-            ref={scrollRef}
-            className="flex gap-4 sm:gap-6 overflow-x-auto snap-x snap-mandatory pb-8 pr-6 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
-          >
-            {allCertificates.map((cert) => (
-              <div key={cert.title} className="snap-start">
-                <FadeIn delay={0.05} y={20}>
-                  <StaticCard cert={cert} />
-                </FadeIn>
-              </div>
-            ))}
-
-          </div>
+          ))}
         </div>
       </div>
     </section>
   );
 };
-
