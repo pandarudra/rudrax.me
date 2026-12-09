@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MAISON ÉLAN — Wear less. Mean more.</title>
+  <meta name="description" content="MAISON ÉLAN is a fictional contemporary fashion label: timeless essentials, considered design and understated elegance. A concept website created for a design portfolio.">
+  <meta name="theme-color" content="#292722">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Hanken+Grotesk:wght@300..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/maison-elan/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- 01 · Announcement -->
+  <div class="announcement">
+    <p>Complimentary shipping on orders above ₹5,000</p>
+  </div>
+
+  <!-- 02 · Navigation (CSS-only mobile menu: checkbox + label) -->
+  <header class="site-header" id="top">
+    <input class="nav-check" type="checkbox" id="nav-check" aria-label="Open or close the menu">
+    <label class="nav-burger" for="nav-check" aria-hidden="true"><span class="nav-burger__text"><b>Menu</b><b>Close</b></span><i class="nav-burger__icon"></i></label>
+
+    <nav class="nav nav--primary" aria-label="Primary">
+      <ul class="nav__list">
+        <li><a href="#new-arrivals">New In</a></li>
+        <li><a href="#collections">Clothing</a></li>
+        <li><a href="#best-sellers">Accessories</a></li>
+        <li><a href="#campaign">Collections</a></li>
+        <li class="nav__extra"><button type="button">Search</button></li>
+        <li class="nav__extra"><button type="button">Account</button></li>
+        <li class="nav__extra nav__close"><label for="nav-check">Close menu</label></li>
+      </ul>
+    </nav>
+
+    <a class="logo" href="#top" aria-label="MAISON ÉLAN, back to top">Maison <span>Élan</span></a>
+
+    <nav class="nav nav--utility" aria-label="Utility (concept demo, not functional)">
+      <ul class="nav__list">
+        <li class="nav__hide-sm"><button type="button">Search</button></li>
+        <li class="nav__hide-sm"><button type="button">Account</button></li>
+        <li><button type="button">Bag (0)</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- 03 · Hero campaign -->
+    <section class="hero" aria-labelledby="hero-title">
+      <figure class="hero__media">
+        <img src="/maison-elan/assets/images/hero-1080.jpg" srcset="/maison-elan/assets/images/hero-640.jpg 640w, /maison-elan/assets/images/hero-1080.jpg 1080w, /maison-elan/assets/images/hero-1680.jpg 1680w, /maison-elan/assets/images/hero-2400.jpg 2400w" sizes="(min-width: 900px) 64vw, 100vw" width="1680" height="2520" alt="Model in a camel wrap coat with a tied belt, standing on weathered granite steps" fetchpriority="high">
+      </figure>
+      <div class="hero__inner">
+        <p class="hero__label"><span>The Autumn Edit</span> <span aria-hidden="true">/</span> <span>2026</span></p>
+        <h1 class="hero__title" id="hero-title"><span class="hero__line">The art of</span> <em class="hero__line hero__line--big">Less.</em></h1>
+        <div class="hero__foot">
+          <p class="hero__lede">Thoughtfully considered. Effortlessly worn.</p>
+          <a class="btn btn--light" href="#new-arrivals">Explore the collection</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · New arrivals -->
+    <section class="section section--ivory" id="new-arrivals" aria-labelledby="new-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow"><span class="eyebrow__no">01</span> New in</p>
+          <h2 class="section-title" id="new-title">New Perspectives</h2>
+          <p class="section-lede">Considered pieces for the modern wardrobe.</p>
+        </header>
+
+        <div class="product-grid">
+          <article class="product">
+            <figure class="product__media">
+              <img src="/maison-elan/assets/images/blazer-1080.jpg" srcset="/maison-elan/assets/images/blazer-640.jpg 640w, /maison-elan/assets/images/blazer-1080.jpg 1080w, /maison-elan/assets/images/blazer-1680.jpg 1680w" sizes="(min-width: 1024px) 23vw, 46vw" width="1680" height="1120" alt="Navy tailored blazer with a white shirt and striped tie" loading="lazy" decoding="async">
+              <span class="tag">New</span>
+            </figure>
+            <div class="product__info">
+              <div>
+                <h3 class="product__name">The Structured Blazer</h3>
+                <p class="product__cat">Tailoring</p>
+              </div>
+              <p class="product__price">₹8,900</p>
+            </div>
+          </article>
+
+          <article class="product">
+            <figure class="product__media">
+              <img src="/maison-elan/assets/images/tote-1080.jpg" srcset="/maison-elan/assets/images/tote-640.jpg 640w, /maison-elan/assets/images/tote-1080.jpg 1080w, /maison-elan/assets/images/tote-1680.jpg 1680w" sizes="(min-width: 1024px) 23vw, 46vw" width="1680" height="2520" alt="Natural canvas tote bag with two flat handles on a pale background" loading="lazy" decoding="async">
+            </figure>
+            <div class="product__info">
+              <div>
+                <h3 class="product__name">The Everyday Tote</h3>
+                <p class="product__cat">Accessories</p>
+              </div>
+              <p class="product__price">₹4,500</p>
+            </div>
+          </article>
+
+          <article class="product">
+            <figure class="product__media">
+              <img src="/maison-elan/assets/images/knit-1080.jpg" srcset="/maison-elan/assets/images/knit-640.jpg 640w, /maison-elan/assets/images/knit-1080.jpg 1080w, /maison-elan/assets/images/knit-1680.jpg 1680w" sizes="(min-width: 1024px) 23vw, 46vw" width="1680" height="2520" alt="Folded cream cable-knit sweaters in two soft natural tones" loading="lazy" decoding="async">
+              <span class="tag">New</span>
+            </figure>
+            <div class="product__info">
+              <div>
+                <h3 class="product__name">The Soft Knit</h3>
+                <p class="product__cat">Knitwear</p>
+              </div>
+              <p class="product__price">₹5,200</p>
+            </div>
+          </article>
+
+          <article class="product">
+            <figure class="product__media">
+              <img src="/maison-elan/assets/images/trouser-1080.jpg" srcset="/maison-elan/assets/images/trouser-640.jpg 640w, /maison-elan/assets/images/trouser-1080.jpg 1080w, /maison-elan/assets/images/trouser-1680.jpg 1680w" sizes="(min-width: 1024px) 23vw, 46vw" width="1680" height="2520" alt="Relaxed blush-beige trousers with a gathered ankle" loading="lazy" decoding="async">
+            </figure>
+            <div class="product__info">
+              <div>
+                <h3 class="product__name">The Relaxed Trouser</h3>
+                <p class="product__cat">Essentials</p>
+              </div>
+              <p class="product__price">₹6,800</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · Collections -->
+    <section class="section section--tint" id="collections" aria-labelledby="collections-title">
+      <div class="wrap">
+        <header class="section-head section-head--split">
+          <p class="eyebrow"><span class="eyebrow__no">02</span> Collections</p>
+          <h2 class="section-title" id="collections-title">Curated For You</h2>
+          <p class="section-lede">A wardrobe built around intention, not excess.</p>
+        </header>
+
+        <div class="collections">
+          <article class="tile tile--essentials">
+            <figure class="tile__media">
+              <img src="/maison-elan/assets/images/essentials-1080.jpg" srcset="/maison-elan/assets/images/essentials-640.jpg 640w, /maison-elan/assets/images/essentials-1080.jpg 1080w, /maison-elan/assets/images/essentials-1680.jpg 1680w" sizes="(min-width: 1024px) 58vw, 100vw" width="1680" height="1260" alt="Neutral knits and shirts hanging on a rail beside dried pampas grass" loading="lazy" decoding="async">
+            </figure>
+            <div class="tile__body">
+              <p class="tile__no">N° 01</p>
+              <h3 class="tile__name">The Essentials</h3>
+              <p class="tile__text">Pieces that define everyday dressing.</p>
+              <a class="link-line" href="#new-arrivals">Explore collection</a>
+            </div>
+          </article>
+
+          <article class="tile tile--tailoring">
+            <figure class="tile__media">
+              <img src="/maison-elan/assets/images/tailoring-1080.jpg" srcset="/maison-elan/assets/images/tailoring-640.jpg 640w, /maison-elan/assets/images/tailoring-1080.jpg 1080w, /maison-elan/assets/images/tailoring-1680.jpg 1680w" sizes="(min-width: 1024px) 32vw, 86vw" width="1680" height="2517" alt="Woman in a grey tailored blazer seated against a warm amber wall" loading="lazy" decoding="async">
+            </figure>
+            <div class="tile__body">
+              <p class="tile__no">N° 02</p>
+              <h3 class="tile__name">Modern Tailoring</h3>
+              <p class="tile__text">Structure meets effortless movement.</p>
+              <a class="link-line" href="#new-arrivals">Explore collection</a>
+            </div>
+          </article>
+
+          <article class="tile tile--objects">
+            <figure class="tile__media">
+              <img src="/maison-elan/assets/images/objects-1080.jpg" srcset="/maison-elan/assets/images/objects-640.jpg 640w, /maison-elan/assets/images/objects-1080.jpg 1080w, /maison-elan/assets/images/objects-1680.jpg 1680w" sizes="(min-width: 1024px) 40vw, 92vw" width="1680" height="1120" alt="Tortoiseshell hoop earrings, sunglasses and fine jewellery laid flat on white" loading="lazy" decoding="async">
+            </figure>
+            <div class="tile__body">
+              <p class="tile__no">N° 03</p>
+              <h3 class="tile__name">Objects of Desire</h3>
+              <p class="tile__text">Finishing touches, thoughtfully chosen.</p>
+              <a class="link-line" href="#best-sellers">Explore collection</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 · Brand philosophy -->
+    <section class="section section--ivory philosophy" id="philosophy" aria-labelledby="philosophy-title">
+      <div class="wrap philosophy__grid">
+        <div class="philosophy__text">
+          <p class="eyebrow"><span class="eyebrow__no">03</span> Our philosophy</p>
+          <h2 class="display" id="philosophy-title">Less, <em>but better.</em></h2>
+          <div class="philosophy__body">
+            <p class="philosophy__lead">At MAISON ÉLAN, we believe that personal style is not defined by how much you own, but by how thoughtfully you choose.</p>
+            <p>We create and curate pieces that move beyond seasons. Clean silhouettes, considered details, and materials chosen with intention.</p>
+            <p class="philosophy__close">Because the most meaningful wardrobe is the one that feels entirely your own.</p>
+          </div>
+          <p class="philosophy__sign">MAISON ÉLAN</p>
+        </div>
+        <figure class="philosophy__media">
+          <img src="/maison-elan/assets/images/philosophy-1080.jpg" srcset="/maison-elan/assets/images/philosophy-640.jpg 640w, /maison-elan/assets/images/philosophy-1080.jpg 1080w, /maison-elan/assets/images/philosophy-1680.jpg 1680w" sizes="(min-width: 1024px) 42vw, 100vw" width="1680" height="2100" alt="A man sitting on a pale concrete ledge in front of a circular opening onto a clear sky" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </section>
+
+    <!-- 07 · Featured campaign -->
+    <section class="campaign" id="campaign" aria-labelledby="campaign-title">
+      <figure class="campaign__media">
+        <img src="/maison-elan/assets/images/campaign-1080.jpg" srcset="/maison-elan/assets/images/campaign-640.jpg 640w, /maison-elan/assets/images/campaign-1080.jpg 1080w, /maison-elan/assets/images/campaign-1680.jpg 1680w, /maison-elan/assets/images/campaign-2400.jpg 2400w" sizes="100vw" width="1680" height="2527" alt="Woman in a tan and cream chevron knit standing on a pebbled shore beneath a soft grey sky" loading="lazy" decoding="async">
+      </figure>
+      <div class="campaign__inner">
+        <p class="eyebrow eyebrow--light">Featured campaign</p>
+        <h2 class="campaign__title" id="campaign-title">The Quiet Form</h2>
+        <p class="campaign__text">An exploration of shape, texture, and everyday elegance.</p>
+        <a class="btn btn--light" href="#journal">Discover the story</a>
+      </div>
+    </section>
+
+    <!-- 08 · Best sellers -->
+    <section class="section section--ivory" id="best-sellers" aria-labelledby="loved-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow"><span class="eyebrow__no">04</span> Best sellers</p>
+          <h2 class="section-title" id="loved-title">Most Loved</h2>
+          <p class="section-lede">Pieces that find their place, season after season.</p>
+        </header>
+
+        <div class="product-grid">
+          <article class="product">
+            <figure class="product__media">
+              <img src="/maison-elan/assets/images/shirt-1080.jpg" srcset="/maison-elan/assets/images/shirt-640.jpg 640w, /maison-elan/assets/images/shirt-1080.jpg 1080w, /maison-elan/assets/images/shirt-1680.jpg 1680w" sizes="(min-width: 1024px) 23vw, 46vw" width="1680" height="2520" alt="Crisp white shirt on a wooden hanger held out on a clothing rail" loading="lazy" decoding="async">
+            </figure>
+            <div class="product__info">
+              <div>
+                <h3 class="product__name">The Signature Shirt</h3>
+                <p class="product__cat">Shirting</p>
+              </div>
+              <p class="product__price">₹4,200</p>
+            </div>
+          </article>
+
+          <article class="product">
+            <figure class="product__media product__media--belt">
+              <img src="/maison-elan/assets/images/belt-1080.jpg" srcset="/maison-elan/assets/images/belt-640.jpg 640w, /maison-elan/assets/images/belt-1080.jpg 1080w, /maison-elan/assets/images/belt-1680.jpg 1680w" sizes="(min-width: 1024px) 23vw, 46vw" width="1680" height="1120" alt="Tan leather belt with a brushed silver buckle" loading="lazy" decoding="async">
+            </figure>
+            <div class="product__info">
+              <div>
+                <h3 class="product__name">The Classic Leather Belt</h3>
+                <p class="product__cat">Accessories</p>
+              </div>
+              <p class="product__price">₹2,900</p>
+            </div>
+          </article>
+
+          <article class="product">
+            <figure class="product__media">
+              <img src="/maison-elan/assets/images/bag-1080.jpg" srcset="/maison-elan/assets/images/bag-640.jpg 640w, /maison-elan/assets/images/bag-1080.jpg 1080w, /maison-elan/assets/images/bag-1680.jpg 1680w" sizes="(min-width: 1024px) 23vw, 46vw" width="1680" height="2279" alt="Olive canvas and leather weekend bag held up against a mountain landscape" loading="lazy" decoding="async">
+            </figure>
+            <div class="product__info">
+              <div>
+                <h3 class="product__name">The Weekend Bag</h3>
+                <p class="product__cat">Bags</p>
+              </div>
+              <p class="product__price">₹6,500</p>
+            </div>
+          </article>
+
+          <article class="product">
+            <figure class="product__media">
+              <img src="/maison-elan/assets/images/sandal-1080.jpg" srcset="/maison-elan/assets/images/sandal-640.jpg 640w, /maison-elan/assets/images/sandal-1080.jpg 1080w, /maison-elan/assets/images/sandal-1680.jpg 1680w" sizes="(min-width: 1024px) 23vw, 46vw" width="1680" height="2520" alt="Beige two-strap cork footbed sandals resting on soft fleece" loading="lazy" decoding="async">
+            </figure>
+            <div class="product__info">
+              <div>
+                <h3 class="product__name">The Minimal Sandal</h3>
+                <p class="product__cat">Footwear</p>
+              </div>
+              <p class="product__price">₹3,800</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 · Editorial journal -->
+    <section class="section section--tint" id="journal" aria-labelledby="journal-title">
+      <div class="wrap">
+        <header class="section-head section-head--split">
+          <p class="eyebrow"><span class="eyebrow__no">05</span> Journal</p>
+          <h2 class="section-title" id="journal-title">The Élan Journal</h2>
+          <p class="section-lede">Thoughts on style, design, and living well.</p>
+        </header>
+
+        <div class="journal">
+          <article class="story story--lead">
+            <figure class="story__media">
+              <img src="/maison-elan/assets/images/j1-1080.jpg" srcset="/maison-elan/assets/images/j1-640.jpg 640w, /maison-elan/assets/images/j1-1080.jpg 1080w, /maison-elan/assets/images/j1-1680.jpg 1680w" sizes="(min-width: 1024px) 48vw, 100vw" width="1680" height="2520" alt="A clothes rail of neutral jackets and shirts against a white wall" loading="lazy" decoding="async">
+            </figure>
+            <div class="story__body">
+              <p class="story__cat">Style notes</p>
+              <h3 class="story__title">The Beauty of a Considered Wardrobe</h3>
+              <a class="link-line" href="#journal">Read story</a>
+            </div>
+          </article>
+
+          <article class="story story--side">
+            <figure class="story__media">
+              <img src="/maison-elan/assets/images/j2-1080.jpg" srcset="/maison-elan/assets/images/j2-640.jpg 640w, /maison-elan/assets/images/j2-1080.jpg 1080w, /maison-elan/assets/images/j2-1680.jpg 1680w" sizes="(min-width: 1024px) 18vw, 40vw" width="1680" height="2211" alt="Folded rust knitwear with brown leather boots arranged flat" loading="lazy" decoding="async">
+            </figure>
+            <div class="story__body">
+              <p class="story__cat">Perspectives</p>
+              <h3 class="story__title">Beyond the Season</h3>
+              <a class="link-line" href="#journal">Read story</a>
+            </div>
+          </article>
+
+          <article class="story story--side">
+            <figure class="story__media">
+              <img src="/maison-elan/assets/images/j3-1080.jpg" srcset="/maison-elan/assets/images/j3-640.jpg 640w, /maison-elan/assets/images/j3-1080.jpg 1080w, /maison-elan/assets/images/j3-1680.jpg 1680w" sizes="(min-width: 1024px) 18vw, 40vw" width="1680" height="1120" alt="Sunglasses resting on pale sand beside the sea" loading="lazy" decoding="async">
+            </figure>
+            <div class="story__body">
+              <p class="story__cat">Lifestyle</p>
+              <h3 class="story__title">The Art of Everyday Objects</h3>
+              <a class="link-line" href="#journal">Read story</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 · Newsletter -->
+    <section class="newsletter" id="newsletter" aria-labelledby="newsletter-title">
+      <div class="newsletter__inner">
+        <p class="eyebrow">Newsletter</p>
+        <h2 class="newsletter__title" id="newsletter-title">A note from <em>Élan.</em></h2>
+        <p class="newsletter__text">Receive thoughtful updates, new collections, and stories worth reading.</p>
+        <form class="newsletter__form" action="#newsletter" method="get">
+          <label class="visually-hidden" for="newsletter-email">Email address</label>
+          <input class="newsletter__input" id="newsletter-email" name="email" type="email" placeholder="Your email address" autocomplete="email" required>
+          <button class="btn btn--ink" type="submit">Subscribe</button>
+        </form>
+        <p class="newsletter__note">Concept demonstration: this form is for show and nothing you enter is sent or stored.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- 11 · Footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a class="logo logo--footer" href="#top" aria-label="MAISON ÉLAN, back to top">Maison <span>Élan</span></a>
+          <p class="footer__tagline">Wear less.<br><em>Mean more.</em></p>
+        </div>
+
+        <nav class="footer__col" aria-label="Explore">
+          <h2 class="footer__heading">Explore</h2>
+          <ul>
+            <li><a href="#new-arrivals">New In</a></li>
+            <li><a href="#collections">Clothing</a></li>
+            <li><a href="#best-sellers">Accessories</a></li>
+            <li><a href="#campaign">Collections</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer__col" aria-label="Information">
+          <h2 class="footer__heading">Information</h2>
+          <ul>
+            <li><a href="#philosophy">Our Story</a></li>
+            <li><a href="#newsletter">Contact</a></li>
+            <li><a href="#concept-note">Shipping</a></li>
+            <li><a href="#concept-note">Returns</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer__col" aria-label="Follow">
+          <h2 class="footer__heading">Follow</h2>
+          <ul>
+            <li><a href="https://www.instagram.com/" rel="noopener noreferrer" target="_blank">Instagram</a></li>
+            <li><a href="https://www.pinterest.com/" rel="noopener noreferrer" target="_blank">Pinterest</a></li>
+            <li><a href="https://www.facebook.com/" rel="noopener noreferrer" target="_blank">Facebook</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <p class="footer__note" id="concept-note"><strong>Concept website.</strong> MAISON ÉLAN is a fictional label created for a design portfolio. Search, account, bag, shipping and returns are visual only; nothing here can be bought or sent.</p>
+
+      <div class="footer__bottom">
+        <p>© 2026 MAISON ÉLAN</p>
+        <ul class="footer__legal">
+          <li><a href="#concept-note">Privacy Policy</a></li>
+          <li><a href="#concept-note">Terms &amp; Conditions</a></li>
+        </ul>
+        <p>Photography: <a class="link-line" href="https://unsplash.com/" rel="noopener noreferrer" target="_blank">Unsplash contributors</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

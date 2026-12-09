@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Noir &amp; Nest — A little pause. A better kind of everyday.</title>
+  <meta name="description" content="Noir &amp; Nest is a fictional specialty coffee house concept: artisan espresso, hand-laminated pastry and a quiet room, designed as a portfolio showcase.">
+  <meta name="theme-color" content="#241A16">
+  <meta name="color-scheme" content="light">
+  <meta property="og:title" content="Noir &amp; Nest — Concept café website">
+  <meta property="og:description" content="A little pause. A better kind of everyday. A fictional café brand and website concept.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1453614512568-c4024d13c247?auto=format&fit=crop&w=1200&q=75">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+  <link rel="stylesheet" href="/noir-n-nest/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="top">
+    <a class="wordmark" href="#home" aria-label="Noir &amp; Nest — back to top">
+      <span class="wordmark__noir">Noir</span><span class="wordmark__amp" aria-hidden="true">&amp;</span><span class="wordmark__nest">Nest</span>
+    </a>
+
+    <nav class="primary-nav" id="menu" aria-label="Primary">
+      <a class="primary-nav__close" href="#menu-closed">Close</a>
+      <ul class="primary-nav__list">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#story">Our Story</a></li>
+        <li><a href="#menu-section">Menu</a></li>
+        <li><a href="#journal">Journal</a></li>
+        <li class="primary-nav__visit"><a href="#visit">Visit Us</a></li>
+      </ul>
+    </nav>
+
+    <a class="btn btn--header" href="#visit">Visit Us</a>
+    <a class="nav-toggle" href="#menu" aria-controls="menu" aria-label="Open menu"><span class="nav-toggle__bars" aria-hidden="true"></span><span class="nav-toggle__text">Menu</span></a>
+    <span class="menu-anchor" id="menu-closed" tabindex="-1"></span>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero__media">
+        <img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?auto=format&fit=crop&q=72&w=1200" srcset="https://images.unsplash.com/photo-1453614512568-c4024d13c247?auto=format&fit=crop&q=72&w=800 800w, https://images.unsplash.com/photo-1453614512568-c4024d13c247?auto=format&fit=crop&q=72&w=1200 1200w, https://images.unsplash.com/photo-1453614512568-c4024d13c247?auto=format&fit=crop&q=72&w=1800 1800w, https://images.unsplash.com/photo-1453614512568-c4024d13c247?auto=format&fit=crop&q=72&w=2400 2400w"
+             alt="Barista counter in a bright café with white brick walls, wooden shelves and hanging pendant lights"
+             sizes="100vw" width="1200" height="800" decoding="async" fetchpriority="high">
+      </div>
+
+      <div class="hero__inner wrap">
+        <p class="label hero__kicker">Specialty coffee &amp; bakery · Concept brand</p>
+
+        <h1 class="hero__title" id="hero-title">
+          <span class="line"><span style="--i:0">Find Your</span></span>
+          <span class="line"><span style="--i:1"><em>Quiet</em> in</span></span>
+          <span class="line"><span style="--i:2">Every Cup.</span></span>
+        </h1>
+
+        <div class="hero__lower">
+          <p class="hero__intro">A small, unhurried coffee house for the first hour of the day: single-origin espresso, pastry baked before sunrise and a room worth lingering in.</p>
+          <div class="hero__actions">
+            <a class="btn btn--solid" href="#menu-section">Explore Our Menu</a>
+            <a class="btn btn--line" href="#story">Discover Our Story</a>
+          </div>
+        </div>
+
+        <ul class="hero__meta label" aria-label="Location and hours">
+          <li><span class="hero__meta-key">Find us</span> Marlow Row, Linden Quarter</li>
+          <li><span class="hero__meta-key">Open</span> Daily, 07:00 – 18:00</li>
+          <li class="hero__scroll"><a href="#story" aria-label="Scroll to our story"><span class="hero__scroll-line" aria-hidden="true"></span>Scroll</a></li>
+        </ul>
+      </div>
+
+      <figure class="hero__inset">
+        <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&q=72&w=1200" srcset="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&q=72&w=800 800w, https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&q=72&w=1200 1200w, https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&q=72&w=1800 1800w, https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&q=72&w=2400 2400w"
+             alt="A white cup of black coffee with golden crema seen from above on a wooden table"
+             sizes="(min-width: 1100px) 22vw, 0px" width="1200" height="1500" decoding="async" fetchpriority="high">
+      </figure>
+    </section>
+
+    <!-- ============ STORY ============ -->
+    <section class="section tone-ivory story" id="story" aria-labelledby="story-title">
+      <div class="wrap story__grid">
+        <div class="story__media">
+          <figure class="story__big reveal">
+            <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&q=72&w=1200" srcset="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&q=72&w=500 500w, https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&q=72&w=800 800w, https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&q=72&w=1200 1200w, https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&q=72&w=1800 1800w" loading="lazy"
+                 alt="Warm café interior with timber tables, soft daylight and green plants"
+                 sizes="(min-width: 960px) 46vw, 92vw" width="1200" height="1500" decoding="async">
+          </figure>
+          <figure class="story__small">
+            <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&q=72&w=1200" srcset="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&q=72&w=500 500w, https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&q=72&w=800 800w, https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&q=72&w=1200 1200w, https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&q=72&w=1800 1800w" loading="lazy"
+                 alt="Hot water poured from a gooseneck kettle over a pour-over coffee filter"
+                 sizes="(min-width: 960px) 20vw, 42vw" width="1200" height="1200" decoding="async">
+          </figure>
+        </div>
+
+        <div class="story__text">
+          <p class="label">01 — Our Story</p>
+          <h2 class="display-2" id="story-title">More Than<br>Just a<br><em>Coffee Break.</em></h2>
+          <p class="lede">We built Noir &amp; Nest around the hour most cafés rush past: the slow one. The first cup, the window seat, a pastry still warm from the oven.</p>
+          <p>Our beans come from small farms and are roasted in small batches, so each cup tastes of where it grew. The pastry is folded, rested and baked by hand every morning. The room is quiet enough for a real conversation, or for none at all.</p>
+
+          <ol class="story__values">
+            <li><span class="story__num">I</span> Carefully sourced beans</li>
+            <li><span class="story__num">II</span> Hand-laminated pastry</li>
+            <li><span class="story__num">III</span> A room made to stay in</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MENU ============ -->
+    <section class="section tone-stone menu" id="menu-section" aria-labelledby="menu-title">
+      <div class="wrap">
+        <header class="section-head">
+          <div>
+            <p class="label">02 — Signature Menu</p>
+            <h2 class="display-2" id="menu-title">Eight things<br>we’d <em>order</em><br>ourselves.</h2>
+          </div>
+          <p class="section-head__note">Coffee from the bar, pastry from the morning bake. Prices are fictional demonstration content.</p>
+        </header>
+
+        <div class="menu__groups">
+          <section class="menu-group" aria-labelledby="coffee-title">
+            <h3 class="menu-group__title" id="coffee-title">Coffee <span>04</span></h3>
+            <ul class="menu-list">
+              <li class="menu-item menu-item--lead">
+                <figure class="menu-item__img"><img src="https://images.unsplash.com/photo-1559496417-e7f25cb247f3?auto=format&fit=crop&q=72&w=1200" srcset="https://images.unsplash.com/photo-1559496417-e7f25cb247f3?auto=format&fit=crop&q=72&w=500 500w, https://images.unsplash.com/photo-1559496417-e7f25cb247f3?auto=format&fit=crop&q=72&w=800 800w, https://images.unsplash.com/photo-1559496417-e7f25cb247f3?auto=format&fit=crop&q=72&w=1200 1200w, https://images.unsplash.com/photo-1559496417-e7f25cb247f3?auto=format&fit=crop&q=72&w=1800 1800w" loading="lazy" alt="A small glass of espresso casting long soft shadows in sunlight" sizes="(min-width: 960px) 42vw, 92vw" width="1200" height="800" decoding="async"></figure>
+                <div class="menu-item__body">
+                  <p class="label menu-item__cat">House blend</p>
+                  <h4 class="menu-item__name">Velvet Espresso</h4>
+                  <p class="menu-item__desc">A double shot pulled long and silky, with notes of dark chocolate and toasted hazelnut.</p>
+                </div>
+                <span class="menu-item__price">$4.50</span>
+              </li>
+              <li class="menu-item">
+                <figure class="menu-item__img"><img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&q=72&w=1200" srcset="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&q=72&w=500 500w, https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&q=72&w=800 800w, https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&q=72&w=1200 1200w, https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&q=72&w=1800 1800w" loading="lazy" alt="Steamed milk poured into a white cup of coffee held in one hand" sizes="(min-width: 960px) 12vw, 30vw" width="1200" height="1500" decoding="async"></figure>
+                <div class="menu-item__body">
+                  <p class="label menu-item__cat">Signature</p>
+                  <h4 class="menu-item__name">Brown Butter Latte</h4>
+                  <p class="menu-item__desc">Steamed milk, a spoon of nutty brown butter syrup and a slow espresso pour.</p>
+                </div>
+                <span class="menu-item__price">$6.00</span>
+              </li>
+              <li class="menu-item">
+                <figure class="menu-item__img"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&q=72&w=1200" srcset="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&q=72&w=500 500w, https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&q=72&w=800 800w, https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&q=72&w=1200 1200w, https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&q=72&w=1800 1800w" loading="lazy" alt="Iced coffee with milk swirling through it in a tall glass" sizes="(min-width: 960px) 12vw, 30vw" width="1200" height="1500" decoding="async"></figure>
+                <div class="menu-item__body">
+                  <p class="label menu-item__cat">Iced</p>
+                  <h4 class="menu-item__name">Vanilla Cloud Cold Brew</h4>
+                  <p class="menu-item__desc">Twelve-hour cold brew under a soft drift of vanilla cream.</p>
+                </div>
+                <span class="menu-item__price">$6.50</span>
+              </li>
+              <li class="menu-item">
+                <figure class="menu-item__img"><img src="https://images.unsplash.com/photo-1497515114629-f71d768fd07c?auto=format&fit=crop&q=72&w=1200" srcset="https://images.unsplash.com/photo-1497515114629-f71d768fd07c?auto=format&fit=crop&q=72&w=500 500w, https://images.unsplash.com/photo-1497515114629-f71d768fd07c?auto=format&fit=crop&q=72&w=800 800w, https://images.unsplash.com/photo-1497515114629-f71d768fd07c?auto=format&fit=crop&q=72&w=1200 1200w, https://images.unsplash.com/photo-1497515114629-f71d768fd07c?auto=format&fit=crop&q=72&w=1800 1800w" loading="lazy" alt="A steaming white cup resting on a saucer of dark roasted coffee beans" sizes="(min-width: 960px) 12vw, 30vw" width="1200" height="1500" decoding="async"></figure>
+                <div class="menu-item__body">
+                  <p class="label menu-item__cat">After dark</p>
+                  <h4 class="menu-item__name">Midnight Mocha</h4>
+                  <p class="menu-item__desc">Dark cocoa, double espresso and steamed milk, finished with a pinch of sea salt.</p>
+                </div>
+                <span class="menu-item__price">$6.50</span>
+              </li>
+            </ul>
+          </section>
+
+          <section class="menu-group menu-group--offset" aria-labelledby="bakery-title">
+            <h3 class="menu-group__title" id="bakery-title">Bakery <span>04</span></h3>
+            <ul class="menu-list">
+              <li class="menu-item menu-item--lead">
+                <figure class="menu-item__img"><img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&q=72&w=1200" srcset="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&q=72&w=500 500w, https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&q=72&w=800 800w, https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&q=72&w=1200 1200w, https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&q=72&w=1800 1800w" loading="lazy" alt="A golden croissant on a dark slate board dusted with flour" sizes="(min-width: 960px) 42vw, 92vw" width="1200" height="800" decoding="async"></figure>
+                <div class="menu-item__body">
+                  <p class="label menu-item__cat">Viennoiserie</p>
+                  <h4 class="menu-item__name">Almond Croissant</h4>
+                  <p class="menu-item__desc">Twice-baked with almond frangipane and a crown of toasted flaked almonds.</p>
+                </div>
+                <span class="menu-item__price">$5.50</span>
+              </li>
+              <li class="menu-item">
+                <figure class="menu-item__img"><img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&q=72&w=1200" srcset="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&q=72&w=500 500w, https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&q=72&w=800 800w, https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&q=72&w=1200 1200w, https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&q=72&w=1800 1800w" loading="lazy" alt="A slice of pale green layered pastry with fresh raspberries on a dark plate" sizes="(min-width: 960px) 12vw, 30vw" width="1200" height="1500" decoding="async"></figure>
+                <div class="menu-item__body">
+                  <p class="label menu-item__cat">Seasonal</p>
+                  <h4 class="menu-item__name">Pistachio Danish</h4>
+                  <p class="menu-item__desc">Buttery laminated pastry, pistachio cream and a little raspberry for edge.</p>
+                </div>
+                <span class="menu-item__price">$6.00</span>
+              </li>
+              <li class="menu-item">
+                <figure class="menu-item__img"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&q=72&w=1200" srcset="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&q=72&w=500 500w, https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&q=72&w=800 800w, https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&q=72&w=1200 1200w, https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&q=72&w=1800 1800w" loading="lazy" alt="A dark chocolate cake with ganache drip and swirls of chocolate cream" sizes="(min-width: 960px) 12vw, 30vw" width="1200" height="1500" decoding="async"></figure>
+                <div class="menu-item__body">
+                  <p class="label menu-item__cat">Patisserie</p>
+                  <h4 class="menu-item__name">Dark Chocolate Tart</h4>
+                  <p class="menu-item__desc">Crisp shortcrust, dark chocolate ganache and a flake of sea salt.</p>
+                </div>
+                <span class="menu-item__price">$6.50</span>
+              </li>
+              <li class="menu-item">
+                <figure class="menu-item__img"><img src="https://images.unsplash.com/photo-1623334044303-241021148842?auto=format&fit=crop&q=72&w=1200" srcset="https://images.unsplash.com/photo-1623334044303-241021148842?auto=format&fit=crop&q=72&w=500 500w, https://images.unsplash.com/photo-1623334044303-241021148842?auto=format&fit=crop&q=72&w=800 800w, https://images.unsplash.com/photo-1623334044303-241021148842?auto=format&fit=crop&q=72&w=1200 1200w, https://images.unsplash.com/photo-1623334044303-241021148842?auto=format&fit=crop&q=72&w=1800 1800w" loading="lazy" alt="Freshly baked butter croissants with flaky golden layers seen from above" sizes="(min-width: 960px) 12vw, 30vw" width="1200" height="1500" decoding="async"></figure>
+                <div class="menu-item__body">
+                  <p class="label menu-item__cat">Viennoiserie</p>
+                  <h4 class="menu-item__name">Classic Butter Croissant</h4>
+                  <p class="menu-item__desc">Three days of folding, resting and baking. It shatters, then melts.</p>
+                </div>
+                <span class="menu-item__price">$4.00</span>
+              </li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SIGNATURE EXPERIENCE ============ -->
+    <section class="section tone-espresso experience" id="experience" aria-labelledby="experience-title">
+      <div class="wrap">
+        <header class="experience__head">
+          <div>
+            <p class="label">03 — The Experience</p>
+            <h2 class="display-1" id="experience-title">Crafted Slowly.<br><em>Remembered Longer.</em></h2>
+          </div>
+          <svg class="badge" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+            <defs><path id="badge-circle" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs>
+            <text><textPath href="#badge-circle" textLength="494" lengthAdjust="spacing">Brewed slowly · Baked fresh · Served warm · </textPath></text>
+            <circle cx="100" cy="100" r="22" fill="none" stroke="currentColor" stroke-width="1"/>
+            <text class="badge__amp" x="100" y="111" text-anchor="middle">&amp;</text>
+          </svg>
+        </header>
+
+        <div class="experience__grid">
+          <figure class="exp-img exp-img--a reveal">
+            <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&q=72&w=1200" srcset="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&q=72&w=500 500w, https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&q=72&w=800 800w, https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&q=72&w=1200 1200w, https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&q=72&w=1800 1800w" loading="lazy" alt="Two portafilters filled with ground coffee and whole beans on a steel surface" sizes="(min-width: 960px) 28vw, 70vw" width="1200" height="1600" decoding="async">
+            <span class="exp-img__no" aria-hidden="true">01</span>
+          </figure>
+          <figure class="exp-img exp-img--b">
+            <img src="https://images.unsplash.com/photo-1530610476181-d83430b64dcd?auto=format&fit=crop&q=72&w=1200" srcset="https://images.unsplash.com/photo-1530610476181-d83430b64dcd?auto=format&fit=crop&q=72&w=500 500w, https://images.unsplash.com/photo-1530610476181-d83430b64dcd?auto=format&fit=crop&q=72&w=800 800w, https://images.unsplash.com/photo-1530610476181-d83430b64dcd?auto=format&fit=crop&q=72&w=1200 1200w, https://images.unsplash.com/photo-1530610476181-d83430b64dcd?auto=format&fit=crop&q=72&w=1800 1800w" loading="lazy" alt="A heap of golden croissants in warm light" sizes="(min-width: 960px) 28vw, 60vw" width="1200" height="1200" decoding="async">
+            <span class="exp-img__no" aria-hidden="true">02</span>
+          </figure>
+
+          <ol class="exp-list">
+            <li><span class="exp-list__no">01</span><div><h3>Specialty Coffee</h3><p>Small-lot beans, dialled in each morning and brewed to order.</p></div></li>
+            <li><span class="exp-list__no">02</span><div><h3>Fresh Pastries</h3><p>Laminated by hand and baked before the doors open.</p></div></li>
+            <li><span class="exp-list__no">03</span><div><h3>Thoughtful Interiors</h3><p>Warm timber, low light and seats you won’t want to leave.</p></div></li>
+            <li><span class="exp-list__no">04</span><div><h3>A Relaxed Atmosphere</h3><p>No rush, no queue theatre. Stay for one cup or the whole afternoon.</p></div></li>
+          </ol>
+
+          <figure class="exp-img exp-img--c">
+            <img src="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?auto=format&fit=crop&q=72&w=1200" srcset="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?auto=format&fit=crop&q=72&w=500 500w, https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?auto=format&fit=crop&q=72&w=800 800w, https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?auto=format&fit=crop&q=72&w=1200 1200w, https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?auto=format&fit=crop&q=72&w=1800 1800w" loading="lazy" alt="A sunlit glasshouse café with hanging lamps, wooden beams and leafy plants" sizes="(min-width: 960px) 78vw, 92vw" width="1200" height="514" decoding="async">
+            <span class="exp-img__no" aria-hidden="true">03</span>
+          </figure>
+          <figure class="exp-img exp-img--d">
+            <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&q=72&w=1200" srcset="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&q=72&w=500 500w, https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&q=72&w=800 800w, https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&q=72&w=1200 1200w, https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&q=72&w=1800 1800w" loading="lazy" alt="A café window table set with a French press and cups among potted plants" sizes="(min-width: 960px) 22vw, 50vw" width="1200" height="1200" decoding="async">
+            <span class="exp-img__no" aria-hidden="true">04</span>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GALLERY ============ -->
+    <section class="section tone-ivory gallery" id="gallery" aria-labelledby="gallery-title">
+      <div class="wrap">
+        <header class="section-head section-head--gallery">
+          <div>
+            <p class="label">04 — Gallery</p>
+            <h2 class="display-2" id="gallery-title">Soft light,<br><em>slow hours.</em></h2>
+          </div>
+        </header>
+
+        <div class="gallery__grid">
+          <figure class="g g1"><img src="https://images.unsplash.com/photo-1507133750040-4a8f57021571?auto=format&fit=crop&q=72&w=1200" srcset="https://images.unsplash.com/photo-1507133750040-4a8f57021571?auto=format&fit=crop&q=72&w=500 500w, https://images.unsplash.com/photo-1507133750040-4a8f57021571?auto=format&fit=crop&q=72&w=800 800w, https://images.unsplash.com/photo-1507133750040-4a8f57021571?auto=format&fit=crop&q=72&w=1200 1200w, https://images.unsplash.com/photo-1507133750040-4a8f57021571?auto=format&fit=crop&q=72&w=1800 1800w" loading="lazy" alt="Two cups of latte art on round saucers surrounded by green leaves" sizes="(min-width: 960px) 42vw, 92vw" width="1200" height="1200" decoding="async"><figcaption>Latte art</figcaption></figure>
+          <figure class="g g2"><img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&q=72&w=1200" srcset="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&q=72&w=500 500w, https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&q=72&w=800 800w, https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&q=72&w=1200 1200w, https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&q=72&w=1800 1800w" loading="lazy" alt="Freshly roasted coffee beans filling the frame" sizes="(min-width: 960px) 34vw, 92vw" width="1200" height="800" decoding="async"><figcaption>Fresh roast</figcaption></figure>
+          <figure class="g g3"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=72&w=1200" srcset="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=72&w=500 500w, https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=72&w=800 800w, https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=72&w=1200 1200w, https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=72&w=1800 1800w" loading="lazy" alt="Two people clinking cups topped with latte art, seen from above" sizes="(min-width: 960px) 26vw, 46vw" width="1200" height="1600" decoding="async"><figcaption>Shared table</figcaption></figure>
+          <figure class="g g4"><img src="https://images.unsplash.com/photo-1587241321921-91a834d6d191?auto=format&fit=crop&q=72&w=1200" srcset="https://images.unsplash.com/photo-1587241321921-91a834d6d191?auto=format&fit=crop&q=72&w=500 500w, https://images.unsplash.com/photo-1587241321921-91a834d6d191?auto=format&fit=crop&q=72&w=800 800w, https://images.unsplash.com/photo-1587241321921-91a834d6d191?auto=format&fit=crop&q=72&w=1200 1200w, https://images.unsplash.com/photo-1587241321921-91a834d6d191?auto=format&fit=crop&q=72&w=1800 1800w" loading="lazy" alt="A baker arranging fresh pastries on shelves in a warm, amber-lit bakery" sizes="(min-width: 960px) 34vw, 92vw" width="1200" height="800" decoding="async"><figcaption>Morning bake</figcaption></figure>
+          <figure class="g g5"><img src="https://images.unsplash.com/photo-1493857671505-72967e2e2760?auto=format&fit=crop&q=72&w=1200" srcset="https://images.unsplash.com/photo-1493857671505-72967e2e2760?auto=format&fit=crop&q=72&w=500 500w, https://images.unsplash.com/photo-1493857671505-72967e2e2760?auto=format&fit=crop&q=72&w=800 800w, https://images.unsplash.com/photo-1493857671505-72967e2e2760?auto=format&fit=crop&q=72&w=1200 1200w, https://images.unsplash.com/photo-1493857671505-72967e2e2760?auto=format&fit=crop&q=72&w=1800 1800w" loading="lazy" alt="Airy café interior with concrete floors, parked bicycles and a departures-style menu board" sizes="(min-width: 960px) 42vw, 92vw" width="1200" height="900" decoding="async"><figcaption>The room</figcaption></figure>
+          <figure class="g g6"><img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&q=72&w=1200" srcset="https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&q=72&w=500 500w, https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&q=72&w=800 800w, https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&q=72&w=1200 1200w, https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&q=72&w=1800 1800w" loading="lazy" alt="Overhead view of coffee cups arranged in a circle on a round wooden table" sizes="(min-width: 960px) 26vw, 46vw" width="1200" height="1200" decoding="async"><figcaption>Round the table</figcaption></figure>
+          <blockquote class="g g-quote"><p>Light does most of the work.</p></blockquote>
+          <figure class="g g7"><img src="https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&q=72&w=1200" srcset="https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&q=72&w=500 500w, https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&q=72&w=800 800w, https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&q=72&w=1200 1200w, https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&q=72&w=1800 1800w" loading="lazy" alt="Cinnamon swirl pastries dusted with pearl sugar on a dark tray" sizes="(min-width: 960px) 34vw, 92vw" width="1200" height="1500" decoding="async"><figcaption>Cinnamon swirl</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ JOURNAL ============ -->
+    <section class="section tone-stone journal" id="journal" aria-labelledby="journal-title">
+      <div class="wrap">
+        <header class="section-head">
+          <div>
+            <p class="label">05 — Journal</p>
+            <h2 class="display-2" id="journal-title">From the<br><em>notebook.</em></h2>
+          </div>
+          <p class="section-head__note">Three concept stories showing how the journal would read. Not published articles.</p>
+        </header>
+
+        <div class="journal__grid">
+          <article class="story-card story-card--lead">
+            <figure class="story-card__img reveal"><img src="https://images.unsplash.com/photo-1461988091159-192b6df7054f?auto=format&fit=crop&q=72&w=1200" srcset="https://images.unsplash.com/photo-1461988091159-192b6df7054f?auto=format&fit=crop&q=72&w=500 500w, https://images.unsplash.com/photo-1461988091159-192b6df7054f?auto=format&fit=crop&q=72&w=800 800w, https://images.unsplash.com/photo-1461988091159-192b6df7054f?auto=format&fit=crop&q=72&w=1200 1200w, https://images.unsplash.com/photo-1461988091159-192b6df7054f?auto=format&fit=crop&q=72&w=1800 1800w" loading="lazy" alt="A chrome espresso machine with warm lights glowing in a café" sizes="(min-width: 960px) 52vw, 92vw" width="1200" height="900" decoding="async"></figure>
+            <p class="label story-card__meta"><span>Craft</span><span>Concept story 01</span></p>
+            <h3 class="story-card__title">The Art of a Perfect Espresso</h3>
+            <p class="story-card__text">Dose, grind, time. A short field guide to the half-minute that decides the cup.</p>
+          </article>
+
+          <article class="story-card">
+            <figure class="story-card__img"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&q=72&w=1200" srcset="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&q=72&w=500 500w, https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&q=72&w=800 800w, https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&q=72&w=1200 1200w, https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&q=72&w=1800 1800w" loading="lazy" alt="Two latte cups with foam hearts on saucers beside a green plant" sizes="(min-width: 960px) 32vw, 92vw" width="1200" height="800" decoding="async"></figure>
+            <p class="label story-card__meta"><span>Rituals</span><span>Concept story 02</span></p>
+            <h3 class="story-card__title">Slow Mornings and Freshly Baked Pastries</h3>
+            <p class="story-card__text">Why the best hour of the day smells of butter, and how we protect it.</p>
+          </article>
+
+          <article class="story-card">
+            <figure class="story-card__img"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&q=72&w=1200" srcset="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&q=72&w=500 500w, https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&q=72&w=800 800w, https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&q=72&w=1200 1200w, https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&q=72&w=1800 1800w" loading="lazy" alt="A café with white chairs, wooden tables and potted plants under industrial lighting" sizes="(min-width: 960px) 32vw, 92vw" width="1200" height="800" decoding="async"></figure>
+            <p class="label story-card__meta"><span>Interiors</span><span>Concept story 03</span></p>
+            <h3 class="story-card__title">A Space Designed to Make You Stay</h3>
+            <p class="story-card__text">Timber, lamplight and a table for every kind of morning.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VISIT ============ -->
+    <section class="section tone-olive visit" id="visit" aria-labelledby="visit-title">
+      <div class="wrap visit__grid">
+        <div class="visit__text">
+          <p class="label">06 — Visit Us</p>
+          <h2 class="display-2" id="visit-title">Pull up<br>a <em>chair.</em></h2>
+
+          <address class="visit__address">
+            Marlow Row,<br>Linden Quarter
+            <small>Concept address. Noir &amp; Nest is a fictional brand and does not exist.</small>
+          </address>
+
+          <dl class="hours">
+            <div><dt>Monday – Friday</dt><dd>07:00 – 18:00</dd></div>
+            <div><dt>Saturday</dt><dd>08:00 – 19:00</dd></div>
+            <div><dt>Sunday</dt><dd>08:00 – 16:00</dd></div>
+          </dl>
+
+          <ul class="visit__contact">
+            <li><span class="label">Email</span><a class="link-line" href="mailto:hello@noirandnest.example">hello@noirandnest.example</a></li>
+            <li><span class="label">Instagram</span><a class="link-line" href="https://www.instagram.com/" target="_blank" rel="noopener">@noirandnest (placeholder)</a></li>
+          </ul>
+
+          <a class="btn btn--solid" href="mailto:hello@noirandnest.example?subject=Directions%20(concept%20demo)">Get Directions</a>
+        </div>
+
+        <figure class="visit__media">
+          <img src="https://images.unsplash.com/photo-1514066558159-fc8c737ef259?auto=format&fit=crop&q=72&w=1200" srcset="https://images.unsplash.com/photo-1514066558159-fc8c737ef259?auto=format&fit=crop&q=72&w=500 500w, https://images.unsplash.com/photo-1514066558159-fc8c737ef259?auto=format&fit=crop&q=72&w=800 800w, https://images.unsplash.com/photo-1514066558159-fc8c737ef259?auto=format&fit=crop&q=72&w=1200 1200w, https://images.unsplash.com/photo-1514066558159-fc8c737ef259?auto=format&fit=crop&q=72&w=1800 1800w" loading="lazy" alt="A barista pouring steamed milk into a glass of coffee at the bar" sizes="(min-width: 960px) 40vw, 92vw" width="1200" height="1500" decoding="async">
+          <div class="visit__stamp" aria-hidden="true"><span>Concept</span><span>Demo only</span></div>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer tone-espresso">
+    <div class="wrap">
+      <div class="footer__top">
+        <p class="footer__tagline">A little pause.<br><em>A better kind of everyday.</em></p>
+
+        <nav class="footer__col" aria-label="Footer">
+          <p class="label">Navigate</p>
+          <ul>
+            <li><a class="link-line" href="#home">Home</a></li>
+            <li><a class="link-line" href="#story">Our Story</a></li>
+            <li><a class="link-line" href="#menu-section">Menu</a></li>
+            <li><a class="link-line" href="#journal">Journal</a></li>
+            <li><a class="link-line" href="#visit">Visit Us</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer__col">
+          <p class="label">Follow</p>
+          <ul>
+            <li><a class="link-line" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a class="link-line" href="https://www.pinterest.com/" target="_blank" rel="noopener">Pinterest</a></li>
+            <li><a class="link-line" href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__col">
+          <p class="label">Contact</p>
+          <ul>
+            <li><a class="link-line" href="mailto:hello@noirandnest.example">hello@noirandnest.example</a></li>
+            <li>Marlow Row, Linden Quarter<br><span class="footer__muted">Concept address</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="footer__mark" aria-hidden="true">
+        <span>Noir</span><span class="footer__amp">&amp;</span><span>Nest</span>
+      </p>
+
+      <div class="footer__bottom">
+        <p>© 2026 Noir &amp; Nest. A fictional concept brand made for portfolio demonstration.</p>
+        <p>Photography from Unsplash contributors, used under the Unsplash License.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
